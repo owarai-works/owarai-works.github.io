@@ -3109,3 +3109,8 @@ html.snap main,html.snap footer.ft{transition:none!important;opacity:1!important
   html body .cs-art{max-width:min(600px,calc((100vh - 120px) * .62))!important}
   html body .cs-name{font-size:clamp(44px,5vw,72px)!important}
 }
+/* 12-18 ユーザー「（キャラ紹介の ‹ ボタンと「質問する」ボタンの）重なりも直して」：パソコンでは、絵を送る ‹ › を絵の左右のまん中に分けて置く（左下の「質問する」と重ならない） */
+@media (min-width:1024px){
+  html body .cs-nav{left:-16px!important;right:-16px!important;top:50%!important;bottom:auto!important;transform:translateY(-50%);justify-content:space-between;pointer-events:none}
+  html body .cs-nav button{pointer-events:auto}
+}
