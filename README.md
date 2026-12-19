@@ -44,7 +44,7 @@ GitHub Pages でそのまま公開できる、ふつうの HTML のホームペ�
 | banzuke.html | ランキング（お題合戦レート・1先の鬼・笑神グランプリ。週間・月間・永世の上位50。記録がないあいだは見本） |
 | hall.html | みんなの殿堂（イラストのお題だけ・30件。記録がないあいだは見本） |
 | support.html | サポートの入口（検索・よく見られている質問・分類のカード・葵の質問ボット・お問い合わせ。App Store の「サポートURL」） |
-| help.html | サポートの質問ページ（?a=質問 / ?c=分類 / ?q=検索）。中身は `assets/js/help-data.js`（数字はゲームと同じにする）、画面は `assets/js/help.js`・`assets/css/help.css` |
+| help.html・help-*.html | サポートの質問ページ。`help-<質問>.html`（63）・`help-c-<分類>.html`（11）・`help.html`（検索の結果）。中身は `assets/js/help-data.js`（数字はゲームと同じにする）。**直したら `node tools/build_help.js` で作り直す**（中身を前もって HTML に書きこむ。iPhone で中身が出なかったため・12-20）。動きは `assets/js/help.js`・見た目は `assets/css/help.css` |
 | privacy.html / terms.html | プライバシーポリシー（App Store の URL）／利用規約 |
 | 404.html | ページが見つからないとき |
 

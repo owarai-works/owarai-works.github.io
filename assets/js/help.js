@@ -1,42 +1,47 @@
 /* =========================================================
    サポートページ（ヘルプセンター）の画面
-   ・support.html：<div data-help="home">  … 検索・よくある質問・分類のカード
-   ・help.html   ：<div data-help="page">  … ?a=質問 / ?c=分類 / ?q=検索
+   12-20 ユーザー「中身何もないよ」（iPhone）：中身は「ページを開いてから組み立てる」のをやめ、
+   tools/build_help.js で前もって HTML に書きこむ（support.html の中身・help-<id>.html・help-c-<分類>.html）。
+   このファイルは、書きこんだページに動き（その場の検索・メールのボタン・解決しましたか？）を付けるだけ。
+   help.html は検索の結果（?q=）を出すページ。古いアドレス（help.html?a=／?c=）は新しいページへ移す。
    ・メールのボタン：mailto に件名と「書くこと」を入れて開く（アドレスは SITE.contact）
+   ・作り直し：node tools/build_help.js（help-data.js を直したら必ず）
    ========================================================= */
 (() => {
-  const H = window.HELP; if (!H) return;
-  const $ = (s, r = document) => r.querySelector(s);
+  const W = typeof window !== "undefined" ? window : globalThis, H = W.HELP; if (!H) return;
+  const D = typeof document !== "undefined" ? document : null;
+  const $ = (s, r = D) => r.querySelector(s);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
   const ymd = u => { const [y, m, d] = u.split("-").map(Number); return `${y}年${m}月${d}日`; };
-  const aUrl = id => `help.html?a=${id}`, cUrl = id => `help.html?c=${id}`;
-  const track = (n, p) => { try { window.owTrack && owTrack(n, p); } catch (e) {} };
+  const aUrl = id => `help-${id}.html`, cUrl = id => `help-c-${id}.html`;
+  const track = (n, p) => { try { W.owTrack && W.owTrack(n, p); } catch (e) {} };
 
   /* ---- 検索（ひらがな・カタカナ・全角半角をそろえて、言葉が多く当たる順） ---- */
   const k2h = s => s.replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
-  const norm = s => k2h(String(s).normalize("NFKC").toLowerCase()).replace(/[\s、。，．・！？!?「」『』（）()〜~]/g, "");
+  const norm = s => { let t = String(s); try { t = t.normalize("NFKC"); } catch (e) {} return k2h(t.toLowerCase()).replace(/[\s、。，．・！？!?「」『』（）()〜~]/g, ""); };
   const plain = html => html.replace(/<[^>]+>/g, " ");
-  H.ARTS.forEach(a => { a.nt = norm(a.t); a.nk = a.k.map(norm); a.nb = norm(plain(a.b)); });
-  const search = q => {
-    const words = String(q).split(/[\s　]+/).map(norm).filter(Boolean); if (!words.length) return [];
+  let normed = false;
+  const prep = () => { if (normed) return; normed = true; H.ARTS.forEach(a => { a.nt = norm(a.t); a.nk = a.k.map(k => norm(k)); a.nb = norm(plain(a.b)); }); };
+  const search = q => { prep();
+    const words = String(q).split(/[\s　]+/).map(w => norm(w)).filter(Boolean); if (!words.length) return [];
     return H.ARTS.map(a => { let s = 0, all = true;
-      words.forEach(w => { let hit = 0; if (a.nt.includes(w)) hit += 5; const kn = a.nk.filter(k => k.includes(w) || (k.length >= 2 && w.includes(k))).reduce((m, k) => m + (w.includes(k) ? k.length : 2), 0); hit += Math.min(kn, 12); if (w.length >= 2 && w.includes(a.nt.slice(0, 4))) hit += 2; if (a.nb.includes(w)) hit += 1; if (!hit) all = false; s += hit; });
+      words.forEach(w => { let hit = 0; if (a.nt.indexOf(w) >= 0) hit += 5; const kn = a.nk.filter(k => k.indexOf(w) >= 0 || (k.length >= 2 && w.indexOf(k) >= 0)).reduce((m, k) => m + (w.indexOf(k) >= 0 ? k.length : 2), 0); hit += Math.min(kn, 12); if (w.length >= 2 && w.indexOf(a.nt.slice(0, 4)) >= 0) hit += 2; if (a.nb.indexOf(w) >= 0) hit += 1; if (!hit) all = false; s += hit; });
       return {a, s: all ? s : s / 3}; }).filter(x => x.s >= 1).sort((x, y) => y.s - x.s).map(x => x.a);
   };
-
   H.search = search;  /* 葵のボット（faq-bot.js）からも使う */
+
   /* ---- メール（件名と書くことを入れて開く） ---- */
-  const mailHref = (topic) => {
-    const to = window.SITE && SITE.contact; if (!to) return "";
+  const contact = () => (W.SITE && W.SITE.contact) || "";
+  const mailHref = topic => {
+    const to = contact(); if (!to) return "support.html#contact";
     const sub = `【お笑い道場】お問い合わせ${topic ? `（${topic}）` : ""}`;
     const body = ["お笑い道場 なんでやねん サポート係 さま", "",
-      "■ 芸名：", "■ あなたのID（設定 →「その他」の下の方）：", "■ 機種（例：iPhone 15）：", "■ iOS のバージョン（設定 → 一般 → 情報）：", "■ 起きた日時：",
-      ...(topic ? [`■ 見ていた質問：${topic}`] : []), "■ 起きたこと・ご用件（できるだけくわしく）：", "", "", "※ スクリーンショットがあれば、このメールに付けてください。"].join("\n");
+      "■ 芸名：", "■ あなたのID（設定 →「その他」の下の方）：", "■ 機種（例：iPhone 15）：", "■ iOS のバージョン（設定 → 一般 → 情報）：", "■ 起きた日時："]
+      .concat(topic ? [`■ 見ていた質問：${topic}`] : [], ["■ 起きたこと・ご用件（できるだけくわしく）：", "", "", "※ スクリーンショットがあれば、このメールに付けてください。"]).join("\n");
     return `mailto:${to}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}`;
   };
-  const mailBtn = (topic, cls = "") => { const h = mailHref(topic);
-    return h ? `<a class="hp-mail ${cls}" href="${h}" data-mail="${esc(topic || "")}"><span aria-hidden="true">✉</span>メールで問い合わせる</a>` : `<span class="hp-mail off ${cls}">メールアドレスは準備中です</span>`; };
-  document.addEventListener("click", e => { const m = e.target.closest && e.target.closest("[data-mail]"); if (m) track("help_mail", {topic: m.dataset.mail || "top"}); });
+  /* 書きこむときはアドレスなし（迷惑メール対策）。開いたあと bind が href を入れる */
+  const mailBtn = topic => `<a class="hp-mail" href="support.html#contact" data-mail="${esc(topic || "")}"><span aria-hidden="true">✉</span>メールで問い合わせる</a>`;
 
   /* ---- 部品 ---- */
   const searchBox = (q = "") => `<form class="hp-search" role="search" action="help.html"><label class="sr" for="hpq">質問をさがす</label><span class="hp-sic" aria-hidden="true"></span><input id="hpq" name="q" type="search" value="${esc(q)}" placeholder="例：機種変更、ガチャ 確率、回答回数" autocomplete="off" enterkeyhint="search"><button type="submit">さがす</button></form>`;
@@ -44,55 +49,59 @@
   const catCard = C => { const L = H.ARTS.filter(a => a.c === C.id);
     return `<article class="hp-cat" id="cat-${C.id}"><a class="hp-cat-hd" href="${cUrl(C.id)}"><i aria-hidden="true">${C.i}</i><span><b>${esc(C.n)}</b><small>${esc(C.d)}</small></span></a><ul>${L.slice(0, 3).map(a => `<li><a href="${aUrl(a.id)}">${esc(a.t)}</a></li>`).join("")}</ul><a class="hp-more" href="${cUrl(C.id)}">ほかの質問も見る（全${L.length}件）<span aria-hidden="true">→</span></a></article>`; };
   const crumb = items => `<nav class="hp-crumb" aria-label="現在地"><a href="support.html">サポート</a>${items.map(([n, u]) => `<span aria-hidden="true">›</span>${u ? `<a href="${u}">${esc(n)}</a>` : `<b>${esc(n)}</b>`}`).join("")}</nav>`;
-  const stillBox = topic => `<section class="hp-still"><img src="assets/img/face_aoi.webp" alt="" width="64" height="64"><div><h2>解決しないときは</h2><p>下のボタンを押すと、<b>書くこと（芸名・ID・機種・起きたこと）</b>が入った状態でメールが開きます。</p><ul><li>起きた<b>日時</b>と、どの<b>画面</b>か</li><li><b>スクリーンショット</b>（あれば）</li><li>コイン・アイテムがなくなったときは、<b>何がいくつ</b>なくなったか</li></ul>${mailBtn(topic)}<p class="hp-mail-addr">メール：<span data-contact></span></p></div></section>`;
+  const stillBox = topic => `<section class="hp-still"><img src="assets/img/face_aoi.webp" alt="" width="64" height="64"><div><h2>解決しないときは</h2><p>下のボタンを押すと、<b>書くこと（芸名・ID・機種・起きたこと）</b>が入った状態でメールが開きます。</p><ul><li>起きた<b>日時</b>と、どの<b>画面</b>か</li><li><b>スクリーンショット</b>（あれば）</li><li>コイン・アイテムがなくなったときは、<b>何がいくつ</b>なくなったか</li></ul>${mailBtn(topic)}<p class="hp-mail-addr">メール：<span data-contact>サポートのページの「お問い合わせ」をご覧ください</span></p></div></section>`;
   const sideCats = cur => `<aside class="hp-side"><h2>質問の分類</h2><ul>${H.CATS.map(C => `<li><a href="${cUrl(C.id)}"${C.id === cur ? ' aria-current="page"' : ""}><i aria-hidden="true">${C.i}</i>${esc(C.n)}<small>${H.ARTS.filter(a => a.c === C.id).length}</small></a></li>`).join("")}</ul></aside>`;
-  const fillContact = root => { root.querySelectorAll("[data-contact]").forEach(el => { el.innerHTML = window.SITE && SITE.contact ? `<a class="contact-mail" href="mailto:${SITE.contact}">${SITE.contact}</a>` : "（準備中）"; }); };
+  const listItems = L => L.map(a => `<li><a href="${aUrl(a.id)}"><span><small>${H.cat(a.c).i} ${esc(H.cat(a.c).n)}</small>${esc(a.t)}</span><i aria-hidden="true">›</i></a></li>`).join("");
 
-  /* ---- support.html ---- */
-  const home = el => {
-    el.innerHTML = `<div class="hp-hero">${searchBox()}<p class="hp-hint">言葉を入れると、すぐに答えをさがします</p><div class="hp-live" id="hplive" hidden></div></div>
+  /* ---- 中身（HTML の文字）を作る：tools/build_help.js と、検索の結果で使う ---- */
+  const R = {
+    home: () => `<div class="hp-hero">${searchBox()}<p class="hp-hint">言葉を入れると、すぐに答えをさがします</p><div class="hp-live" id="hplive" hidden></div></div>
 <section class="hp-sec"><h2 class="hp-h"><i aria-hidden="true">★</i>よく見られている質問</h2><ul class="hp-pop">${H.POP.map(id => artLink(H.byId[id])).join("")}</ul></section>
-<section class="hp-sec"><h2 class="hp-h"><i aria-hidden="true">≡</i>分類から質問をさがす</h2><div class="hp-cats">${H.CATS.map(catCard).join("")}</div></section>`;
-    const inp = $("#hpq", el), live = $("#hplive", el); let t;
-    inp.addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { const q = inp.value.trim(); if (!q) { live.hidden = true; live.innerHTML = ""; return; }
-      const R = search(q).slice(0, 6); live.hidden = false;
-      live.innerHTML = R.length ? `<ul>${R.map(artLink).join("")}</ul><a class="hp-live-all" href="help.html?q=${encodeURIComponent(q)}">「${esc(q)}」の結果を全部見る →</a>` : `<p class="hp-none">見つかりませんでした。別の言葉でさがすか、下の葵に聞いてみてください。</p>`; }, 160); });
-    $("form", el).addEventListener("submit", () => track("help_search", {q: inp.value.trim().slice(0, 40)}));
-  };
-
-  /* ---- help.html ---- */
-  const setMeta = (title, desc) => { document.title = `${title}｜サポート｜ボケて！ツッコんで！お笑い道場なんでやねん！`; const m = $('meta[name="description"]'); if (m && desc) m.setAttribute("content", desc); };
-  const page = el => {
-    const P = new URLSearchParams(location.search), aid = P.get("a"), cid = P.get("c"), q = P.get("q");
-    const A = aid && H.byId[aid];
-    if (A) {
-      const C = H.cat(A.c), same = H.ARTS.filter(x => x.c === A.c && x.id !== A.id), rel = A.r.map(id => H.byId[id]).filter(Boolean);
-      setMeta(A.t, plain(A.b).replace(/\s+/g, " ").trim().slice(0, 110));
-      el.innerHTML = `<div class="hp-top">${crumb([[C.n, cUrl(C.id)], [A.t]])}${searchBox()}</div>
+<section class="hp-sec"><h2 class="hp-h"><i aria-hidden="true">≡</i>分類から質問をさがす</h2><div class="hp-cats">${H.CATS.map(catCard).join("")}</div></section>`,
+    art: A => { const C = H.cat(A.c), same = H.ARTS.filter(x => x.c === A.c && x.id !== A.id), rel = A.r.map(id => H.byId[id]).filter(Boolean);
+      return `<div class="hp-top">${crumb([[C.n, cUrl(C.id)], [A.t]])}${searchBox()}</div>
 <div class="hp-grid"><div class="hp-main"><article class="hp-art"><p class="hp-art-cat"><a href="${cUrl(C.id)}">${C.i} ${esc(C.n)}</a></p><h1>${esc(A.t)}</h1><p class="hp-upd">最終更新：<time datetime="${A.u}">${ymd(A.u)}</time></p><div class="hp-body">${A.b}</div>
-<div class="hp-ok"><span>この答えで解決しましたか？</span><button type="button" data-ok="1">はい</button><button type="button" data-ok="0">いいえ</button></div></article>
+<div class="hp-ok" data-id="${A.id}"><span>この答えで解決しましたか？</span><button type="button" data-ok="1">はい</button><button type="button" data-ok="0">いいえ</button></div></article>
 ${rel.length ? `<section class="hp-rel"><h2>関連する質問</h2><ul>${rel.map(artLink).join("")}</ul></section>` : ""}
 ${stillBox(A.t)}
-${same.length ? `<section class="hp-rel hp-same"><h2>${C.i} ${esc(C.n)} のほかの質問</h2><ul>${same.map(a => `<li><a href="${aUrl(a.id)}"><span>${esc(a.t)}</span></a></li>`).join("")}</ul></section>` : ""}</div>${sideCats(A.c)}</div>`;
-      el.querySelectorAll("[data-ok]").forEach(b => b.onclick = () => { const ok = b.dataset.ok === "1"; track("help_vote", {id: A.id, ok: ok ? 1 : 0});
-        $(".hp-ok", el).innerHTML = ok ? "<span>ありがとうございます！ お役に立ててよかったです。</span>" : `<span>ごめんなさい。下の「解決しないときは」から、くわしく教えてください。</span>`; if (!ok) $(".hp-still", el).scrollIntoView({behavior: "smooth", block: "center"}); });
-      track("help_view", {id: A.id});
-    } else if (cid && H.cat(cid)) {
-      const C = H.cat(cid), L = H.ARTS.filter(a => a.c === cid);
-      setMeta(C.n, `${C.n}（${C.d}）についてのよくある質問。`);
-      el.innerHTML = `<div class="hp-top">${crumb([[C.n]])}${searchBox()}</div><div class="hp-grid"><div class="hp-main"><div class="hp-art"><h1 class="hp-cat-h1"><i aria-hidden="true">${C.i}</i>${esc(C.n)}</h1><p class="hp-upd">${esc(C.d)}・${L.length}件</p><ul class="hp-list">${L.map(a => `<li><a href="${aUrl(a.id)}"><span>${esc(a.t)}</span><i aria-hidden="true">›</i></a></li>`).join("")}</ul></div>${stillBox("")}</div>${sideCats(cid)}</div>`;
-    } else {
-      const R = q ? search(q) : [];
-      setMeta(q ? `「${q}」の検索結果` : "質問の一覧", "");
-      el.innerHTML = `<div class="hp-top">${crumb([[q ? "検索結果" : "質問の一覧"]])}${searchBox(q || "")}</div><div class="hp-grid"><div class="hp-main"><div class="hp-art"><h1 class="hp-cat-h1">${q ? `「${esc(q)}」の検索結果` : "質問の一覧"}</h1><p class="hp-upd">${q ? `${R.length}件` : `${H.ARTS.length}件`}</p>${q && !R.length ? `<p class="hp-none">見つかりませんでした。言葉を短くするか、ちがう言い方でためしてください（例：「機種変更」「確率」）。</p>` : ""}<ul class="hp-list">${(q ? R : H.ARTS).map(a => `<li><a href="${aUrl(a.id)}"><span><small>${H.cat(a.c).i} ${esc(H.cat(a.c).n)}</small>${esc(a.t)}</span><i aria-hidden="true">›</i></a></li>`).join("")}</ul></div>${stillBox("")}</div>${sideCats("")}</div>`;
-      if (q) track("help_search_page", {q: q.slice(0, 40), n: R.length});
-    }
-    fillContact(el); scrollTo(0, 0);
+${same.length ? `<section class="hp-rel hp-same"><h2>${C.i} ${esc(C.n)} のほかの質問</h2><ul>${same.map(a => `<li><a href="${aUrl(a.id)}"><span>${esc(a.t)}</span></a></li>`).join("")}</ul></section>` : ""}</div>${sideCats(A.c)}</div>`; },
+    cat: C => { const L = H.ARTS.filter(a => a.c === C.id);
+      return `<div class="hp-top">${crumb([[C.n]])}${searchBox()}</div><div class="hp-grid"><div class="hp-main"><div class="hp-art"><h1 class="hp-cat-h1"><i aria-hidden="true">${C.i}</i>${esc(C.n)}</h1><p class="hp-upd">${esc(C.d)}・${L.length}件</p><ul class="hp-list">${L.map(a => `<li><a href="${aUrl(a.id)}"><span>${esc(a.t)}</span><i aria-hidden="true">›</i></a></li>`).join("")}</ul></div>${stillBox("")}</div>${sideCats(C.id)}</div>`; },
+    list: q => { const L = q ? search(q) : H.ARTS;
+      return `<div class="hp-top">${crumb([[q ? "検索結果" : "質問の一覧"]])}${searchBox(q || "")}</div><div class="hp-grid"><div class="hp-main"><div class="hp-art"><h1 class="hp-cat-h1">${q ? `「${esc(q)}」の検索結果` : "質問の一覧"}</h1><p class="hp-upd">${L.length}件</p>${q && !L.length ? `<p class="hp-none">見つかりませんでした。言葉を短くするか、ちがう言い方でためしてください（例：「機種変更」「確率」）。</p>` : ""}<ul class="hp-list">${listItems(L)}</ul></div>${stillBox("")}</div>${sideCats("")}</div>`; },
+    aUrl, cUrl, plain
   };
+  H.R = R;
+  if (!D) return;  /* tools/build_help.js（node）からはここまで */
 
-  /* ---- お問い合わせの箱（support.html の一番下）にもメールのボタン ---- */
-  const contactBtn = () => document.querySelectorAll("[data-help-mail]").forEach(el => { el.innerHTML = mailBtn(""); });
+  /* ---- 動きを付ける ---- */
+  const bind = root => {
+    root.querySelectorAll("[data-mail]").forEach(a => { a.setAttribute("href", mailHref(a.getAttribute("data-mail") || "")); });
+    root.querySelectorAll("[data-contact]").forEach(el => { const c = contact(); if (c) el.innerHTML = `<a class="contact-mail" href="mailto:${c}">${c}</a>`; });
+    root.querySelectorAll(".hp-ok").forEach(box => box.querySelectorAll("[data-ok]").forEach(b => b.onclick = () => { const ok = b.getAttribute("data-ok") === "1"; track("help_vote", {id: box.getAttribute("data-id") || "", ok: ok ? 1 : 0});
+      box.innerHTML = ok ? "<span>ありがとうございます！ お役に立ててよかったです。</span>" : "<span>ごめんなさい。下の「解決しないときは」から、くわしく教えてください。</span>"; const st = $(".hp-still", root); if (!ok && st) st.scrollIntoView({behavior: "smooth", block: "center"}); }));
+    const inp = $("#hpq", root), live = $("#hplive", root);
+    if (inp && live) { let t; inp.addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { const q = inp.value.trim(); if (!q) { live.hidden = true; live.innerHTML = ""; return; }
+      const L = search(q).slice(0, 6); live.hidden = false;
+      live.innerHTML = L.length ? `<ul>${L.map(artLink).join("")}</ul><a class="hp-live-all" href="help.html?q=${encodeURIComponent(q)}">「${esc(q)}」の結果を全部見る →</a>` : `<p class="hp-none">見つかりませんでした。別の言葉でさがすか、下の葵に聞いてみてください。</p>`; }, 160); }); }
+    const f = $("form.hp-search", root); if (f && inp) f.addEventListener("submit", () => track("help_search", {q: inp.value.trim().slice(0, 40)}));
+  };
+  D.addEventListener("click", e => { const m = e.target && e.target.closest && e.target.closest("[data-mail]"); if (m) track("help_mail", {topic: m.getAttribute("data-mail") || "top"}); });
 
-  const run = () => { document.querySelectorAll("[data-help]").forEach(el => (el.dataset.help === "page" ? page : home)(el)); contactBtn(); };
-  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", run) : run();
+  const run = () => {
+    D.querySelectorAll("[data-help]").forEach(el => {
+      const kind = el.getAttribute("data-help");
+      if (kind === "search") {  /* help.html：検索の結果。古いアドレスは新しいページへ */
+        let P = null; try { P = new URLSearchParams(location.search); } catch (e) {}
+        const a = P && P.get("a"), c = P && P.get("c"), q = P && P.get("q");
+        if (a && H.byId[a]) return void location.replace(aUrl(a));
+        if (c && H.cat(c)) return void location.replace(cUrl(c));
+        if (q) { el.innerHTML = R.list(q); D.title = `「${q}」の検索結果｜サポート｜ボケて！ツッコんで！お笑い道場なんでやねん！`; track("help_search_page", {q: q.slice(0, 40)}); }
+      }
+      const art = el.querySelector(".hp-ok"); if (art) track("help_view", {id: art.getAttribute("data-id") || ""});
+      bind(el);
+    });
+    D.querySelectorAll("[data-help-mail]").forEach(el => { el.innerHTML = mailBtn(""); bind(el); });
+  };
+  D.readyState === "loading" ? D.addEventListener("DOMContentLoaded", run) : run();
 })();
