@@ -89,7 +89,9 @@ window.snsHTML = (cls = "") => `<div class="sns ${cls}">${SITE.sns.map(([k, u, n
 
   /* ---------- 出てくる動き ---------- */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {rootMargin: "0px 0px -8% 0px"});
-  window.watchReveal = (root = document) => $$(".rv:not(.in)", root).forEach(el => io.observe(el));
+  const rvHome = document.body.dataset.page === "home";  /* 12-19 ユーザー「TOPページ以外は、縦スクロールのフェードインアウト消して普通に縦スクロールにして」：TOP以外はスクロールでふわっと出さず、はじめから出す。上下のスワイプで1画面ずつ切りかえるのも TOP だけ（下の __owFadeSnap） */
+  if (!rvHome) document.documentElement.classList.add("rv-off");
+  window.watchReveal = (root = document) => $$(".rv:not(.in)", root).forEach(el => rvHome ? io.observe(el) : el.classList.add("in"));
   watchReveal();
 
   /* ---------- 動画の小窓 ---------- */
@@ -466,7 +468,7 @@ if (!window.__owClk) { window.__owClk = true; document.addEventListener("click",
   if (window.__owFadeSnap) return; window.__owFadeSnap = true;
   const R = document.documentElement;
   const mob = () => matchMedia("(max-width:760px)").matches;
-  const on = () => (R.classList.contains("snap") || mob()) && !R.classList.contains("wow-lock") && !R.classList.contains("cmp-lock") && !document.body.classList.contains("menu-open") && !document.querySelector(".modal.open,.fb.open,.cm-read.open,.thx");
+  const on = () => document.body.dataset.page === "home" && (R.classList.contains("snap") || mob()) && !R.classList.contains("wow-lock") && !R.classList.contains("cmp-lock") && !document.body.classList.contains("menu-open") && !document.querySelector(".modal.open,.fb.open,.cm-read.open,.thx");
   const panels = () => [...document.querySelectorAll("main>section,footer.ft")].filter(e => e.offsetHeight > 0);
   const hdb = () => parseFloat(getComputedStyle(R).getPropertyValue("--hdb")) || 58;
   const topOf = e => Math.max(0, Math.round(e.getBoundingClientRect().top + scrollY - (e.classList.contains("hero") ? 0 : hdb())));

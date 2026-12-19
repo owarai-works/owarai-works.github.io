@@ -3114,3 +3114,6 @@ html.snap main,html.snap footer.ft{transition:none!important;opacity:1!important
   html body .cs-nav{left:-16px!important;right:-16px!important;top:50%!important;bottom:auto!important;transform:translateY(-50%);justify-content:space-between;pointer-events:none}
   html body .cs-nav button{pointer-events:auto}
 }
+
+/* 12-19 ユーザー：TOP以外はスクロールで出す動きなし（site.js の rv-off） */
+html.rv-off .rv{opacity:1!important;transform:none!important;transition:none!important}
