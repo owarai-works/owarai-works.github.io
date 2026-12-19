@@ -46,6 +46,7 @@ GitHub Pages でそのまま公開できる、ふつうの HTML のホームペ�
 | support.html | サポートの入口（検索・よく見られている質問・分類のカード・葵の質問ボット・お問い合わせ。App Store の「サポートURL」） |
 | help.html・help-*.html | サポートの質問ページ。`help-<質問>.html`（63）・`help-c-<分類>.html`（11）・`help.html`（検索の結果）。中身は `assets/js/help-data.js`（数字はゲームと同じにする）。**直したら `node tools/build_help.js` で作り直す**（中身を前もって HTML に書きこむ。iPhone で中身が出なかったため・12-20）。動きは `assets/js/help.js`・見た目は `assets/css/help.css` |
 | privacy.html / terms.html | プライバシーポリシー（App Store の URL）／利用規約 |
+| tokushoho.html | 特定商取引法・資金決済法に基づく表示（ゲームの TOKU と同じ文。フッターからリンク） |
 | 404.html | ページが見つからないとき |
 
 ## よく書きかえる所
@@ -86,7 +87,7 @@ GitHub Pages でそのまま公開できる、ふつうの HTML のホームペ�
 - `assets/js/prep.js` の `PREP = true` のあいだは、どのページも「ただいま準備中！」だけが出る。BGM も流さない。
 - 運営だけ中身を見る：`https://owarai-works.github.io/?preview=nandeyanen` で開く（そのタブを閉じるまで幕なし。タブを閉じたら、また準備中の幕が出る）。
 - 準備中は全ページ `<meta name="robots" content="noindex,nofollow">`（検索に出さない）。
-- **公開するとき**：`PREP = false` にして、robots を元に戻す（index.html・game.html・characters.html・news.html・support.html・privacy.html・terms.html は `index,follow,max-image-preview:large`、article.html と 404.html は `noindex,follow`）。
+- **公開するとき**：`PREP = false` にして、robots を元に戻す（index.html・game.html・characters.html・news.html・support.html・privacy.html・terms.html・tokushoho.html は `index,follow,max-image-preview:large`、article.html と 404.html は `noindex,follow`）。
 
 ## ランキング・殿堂（ゲームと連動・毎日自動更新）
 - 表示：トップの「ゲームと連動！ランキングと殿堂」（レート TOP5＋殿堂3件）と、専用ページ `banzuke.html`（レート／1先の鬼／笑神グランプリのタブ・週間／月間／永世・上位50）、`hall.html`（みんなの殿堂・30件）。全部 `assets/js/ranking.js` が `assets/data/ranking.json` を読む。芸名は出さない（ユーザーの希望）。

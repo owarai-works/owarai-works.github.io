@@ -64,7 +64,7 @@ window.snsHTML = (cls = "") => `<div class="sns ${cls}">${SITE.sns.map(([k, u, n
         <nav class="ft-nav" aria-label="サイトの案内">
           <a href="index.html">ホーム</a><a href="news.html">お知らせ</a><a href="game.html">ゲーム紹介</a>
           <a href="characters.html">キャラクター</a><a href="support.html">サポート</a><a href="terms.html">利用規約</a>
-          <a href="banzuke.html">ランキング</a><a href="hall.html">みんなの殿堂</a><a href="privacy.html">プライバシーポリシー</a>
+          <a href="banzuke.html">ランキング</a><a href="hall.html">みんなの殿堂</a><a href="privacy.html">プライバシーポリシー</a><a href="tokushoho.html">特定商取引法・資金決済法に基づく表示</a>
         </nav>
       </div>
       <div class="ft-bottom">
