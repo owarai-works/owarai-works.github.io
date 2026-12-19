@@ -43,7 +43,8 @@ GitHub Pages でそのまま公開できる、ふつうの HTML のホームペ�
 | characters.html | キャラクター紹介（気猫・葵・百萌。絵は晴れ着・アイドル・メイド、ボイス、つつくと反応） |
 | banzuke.html | ランキング（お題合戦レート・1先の鬼・笑神グランプリ。週間・月間・永世の上位50。記録がないあいだは見本） |
 | hall.html | みんなの殿堂（イラストのお題だけ・30件。記録がないあいだは見本） |
-| support.html | よくある質問・質問ボット・お問い合わせ（App Store の「サポートURL」） |
+| support.html | サポートの入口（検索・よく見られている質問・分類のカード・葵の質問ボット・お問い合わせ。App Store の「サポートURL」） |
+| help.html | サポートの質問ページ（?a=質問 / ?c=分類 / ?q=検索）。中身は `assets/js/help-data.js`（数字はゲームと同じにする）、画面は `assets/js/help.js`・`assets/css/help.css` |
 | privacy.html / terms.html | プライバシーポリシー（App Store の URL）／利用規約 |
 | 404.html | ページが見つからないとき |
 
