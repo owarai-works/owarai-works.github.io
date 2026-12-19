@@ -159,3 +159,8 @@
 .hp-body ul,.hp-still ul{list-style:disc}
 .hp-body ul li::marker,.hp-still ul li::marker{color:var(--shu)}
 @media (max-width:620px){.hp-tbl tr:first-child th:has(+th){width:auto}}
+/* 12-20 ユーザー「上の葵の顔が映る様にして右に設置して」：サポート（support.html・help-*.html）の上の帯は、葵の顔のあたりを右側に大きく出す */
+html body .hp-ph .ph-bg{left:auto!important;right:0!important;width:min(62%,560px)!important;background-size:170% auto!important;background-position:50% 7%!important;background-repeat:no-repeat!important;animation:none!important;transform:none!important}
+@media (min-width:761px){html body .hp-ph .ph-bg{width:min(46%,620px)!important;background-size:150% auto!important;background-position:50% 9%!important}}
+html body .hp-ph .ph-bg{top:var(--hd,64px)!important;background-position:50% 2%!important}
+@media (max-width:760px){html body .hp-ph .ph-bg{top:58px!important;background-size:165% auto!important;background-position:50% 0!important}}
