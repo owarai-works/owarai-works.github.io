@@ -60,8 +60,7 @@
 <section class="hp-sec"><h2 class="hp-h"><i aria-hidden="true">≡</i>分類から質問をさがす</h2><div class="hp-cats">${H.CATS.map(catCard).join("")}</div></section>`,
     art: A => { const C = H.cat(A.c), same = H.ARTS.filter(x => x.c === A.c && x.id !== A.id), rel = A.r.map(id => H.byId[id]).filter(Boolean);
       return `<div class="hp-top">${crumb([[C.n, cUrl(C.id)], [A.t]])}${searchBox()}</div>
-<div class="hp-grid"><div class="hp-main"><article class="hp-art"><p class="hp-art-cat"><a href="${cUrl(C.id)}">${C.i} ${esc(C.n)}</a></p><h1>${esc(A.t)}</h1><p class="hp-upd">最終更新：<time datetime="${A.u}">${ymd(A.u)}</time></p><div class="hp-body">${A.b}</div>
-<div class="hp-ok" data-id="${A.id}"><span>この答えで解決しましたか？</span><button type="button" data-ok="1">はい</button><button type="button" data-ok="0">いいえ</button></div></article>
+<div class="hp-grid"><div class="hp-main"><article class="hp-art"><p class="hp-art-cat"><a href="${cUrl(C.id)}">${C.i} ${esc(C.n)}</a></p><h1>${esc(A.t)}</h1><p class="hp-upd">最終更新：<time datetime="${A.u}">${ymd(A.u)}</time></p><div class="hp-body">${A.b}</div></article>
 ${rel.length ? `<section class="hp-rel"><h2>関連する質問</h2><ul>${rel.map(artLink).join("")}</ul></section>` : ""}
 ${stillBox(A.t)}
 ${same.length ? `<section class="hp-rel hp-same"><h2>${C.i} ${esc(C.n)} のほかの質問</h2><ul>${same.map(a => `<li><a href="${aUrl(a.id)}"><span>${esc(a.t)}</span></a></li>`).join("")}</ul></section>` : ""}</div>${sideCats(A.c)}</div>`; },
@@ -98,10 +97,10 @@ ${same.length ? `<section class="hp-rel hp-same"><h2>${C.i} ${esc(C.n)} のほ�
         if (c && H.cat(c)) return void location.replace(cUrl(c));
         if (q) { el.innerHTML = R.list(q); D.title = `「${q}」の検索結果｜サポート｜ボケて！ツッコんで！お笑い道場なんでやねん！`; track("help_search_page", {q: q.slice(0, 40)}); }
       }
-      const art = el.querySelector(".hp-ok"); if (art) track("help_view", {id: art.getAttribute("data-id") || ""});
       bind(el);
     });
     D.querySelectorAll("[data-help-mail]").forEach(el => { el.innerHTML = mailBtn(""); bind(el); });
   };
   D.readyState === "loading" ? D.addEventListener("DOMContentLoaded", run) : run();
+  W.addEventListener("ow:page", run);  /* ページの切りかえ（site.js の go）のあとも、メールのボタン・その場の検索を付け直す */
 })();

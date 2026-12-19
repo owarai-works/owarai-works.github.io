@@ -120,15 +120,7 @@
     setTimeout(peek, 14000); setInterval(peek, 32000);
   }
 
-  /* ---------- 5) スマホの「30秒で体験」ボタン ---------- */
-  const cta = document.createElement("a"); cta.className = "fun-cta"; cta.href = "#gassen";
-  cta.innerHTML = `<small>一番の目玉</small>▶ お題合戦を見る`; document.body.append(cta);
-  cta.addEventListener("click", e => { window.owTrack && owTrack("cta_demo_click"); const t = document.getElementById("gassen"); if (t) { e.preventDefault(); t.scrollIntoView({behavior: "smooth"}); } else { e.preventDefault(); const a = document.createElement("a"); a.href = "game.html#gassen"; document.body.append(a); a.click(); a.remove(); } });
-  const ctaOn = () => { const hero = document.querySelector(".hero"), demo = document.getElementById("gassen");
-    const past = hero ? hero.getBoundingClientRect().bottom < 0 : scrollY > 400;
-    const inDemo = demo && (() => { const r = demo.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; })();
-    cta.classList.toggle("on", past && !inDemo && !document.querySelector(".fb.open")); };
-  addEventListener("scroll", () => requestAnimationFrame(ctaOn), {passive: true}); addEventListener("ow:page", ctaOn); ctaOn();
+  /* 5) スマホの下の「一番の目玉 お題合戦を見る」ボタンは、12-20 ユーザー「消して」でやめた */
 })();
 
 /* ---------- F：キャラ紹介で、キャラをつつくと表情が変わってしゃべる ---------- */

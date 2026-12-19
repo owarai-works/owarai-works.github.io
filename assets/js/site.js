@@ -449,7 +449,9 @@ window.snsHTML = (cls = "") => `<div class="sns ${cls}">${SITE.sns.map(([k, u, n
     const a = e.target.closest("a[href]"); if (!a || a.target || a.hasAttribute("download")) return;
     const u = new URL(a.href, location.href); if (u.origin !== location.origin) return;
     if (!/(\.html|\/)$/.test(u.pathname)) return;
-    if (u.pathname === location.pathname && u.search === location.search) return;  /* 同じページの中（#〜）はふつうに動く */
+    if (u.pathname === location.pathname && u.search === location.search) {  /* 同じページの中（#〜）はふつうに動く */
+      if (!u.hash) { e.preventDefault(); scrollTo({top: 0, behavior: "smooth"}); }  /* 12-20 ユーザー「押したら最上部にスクロールされないボタンがある」：いま開いているページへのリンク（分類の一覧の今の分類など）は、ページのいちばん上へ */
+      return; }
     e.preventDefault(); go(u.href);
   });
   addEventListener("popstate", () => go(location.href, false));
