@@ -89,7 +89,7 @@ html.tod-night .hero-bg img,html.tod-late .hero-bg img{filter:brightness(.82) sa
     how: ["a_smug", "遊び方は<b>かんたん</b>やで"], banzuke: ["a_hari", "<b>横綱</b>めざして勝負や！"], taisen: ["a_hari", "格闘モード、<b>手加減なし</b>やで"], road: ["k_jump", "お笑いへの道、<b>いっしょに</b>行こ！"], manga: ["m_fan", "漫画も<b>30話</b>あるで〜"]};
   const jk = document.createElement("div"); jk.className = "jk"; jk.setAttribute("aria-hidden", "true"); jk.innerHTML = `<img alt=""><p></p>`; document.body.append(jk);
   let jkCur = "", jkT = 0;
-  const jkIO = !reduce && new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const k = e.target.id; if (!JK[k] || k === jkCur) return; jkCur = k;
+  const jkIO = !reduce && new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting || document.body.dataset.page === "support") return; const k = e.target.id; if (!JK[k] || k === jkCur) return; jkCur = k;
     if (document.querySelector(".fun-peek,.fb.open,.og-gate,.thx")) return;
     const [img, txt] = JK[k]; jk.classList.remove("on");
     setTimeout(() => { jk.querySelector("img").src = `assets/img/fun/${img}.webp`; jk.querySelector("p").innerHTML = txt; jk.classList.add("on"); clearTimeout(jkT); jkT = setTimeout(() => jk.classList.remove("on"), 4200); }, 260);
@@ -160,7 +160,7 @@ html.tod-night .hero-bg img,html.tod-late .hero-bg img{filter:brightness(.82) sa
   (() => { let shown = false; try { shown = sessionStorage.getItem("ow-thx") === "1"; } catch (e) {} if (shown) return;
     const R = pick(THX), START = 20, END = 80;  /* 20秒で帯が出て、80秒（1分20秒）でお礼 */
     let sec = 0, cd = null;
-    const iv = setInterval(() => { if (document.hidden || document.querySelector(".og-gate,.prep-wall,.fb.open,.egg")) return; ++sec;
+    const iv = setInterval(() => { if (document.hidden || document.body.dataset.page === "support" || document.querySelector(".og-gate,.prep-wall,.fb.open,.egg")) { if (cd && document.body.dataset.page === "support") { cd.remove(); cd = null; } return; } ++sec;
       if (sec >= START && sec < END) { if (!cd) { cd = document.createElement("div"); cd.className = "thx-cd"; cd.setAttribute("aria-live", "off"); cd.innerHTML = `<img src="assets/img/fun/${R.img}.webp" alt=""><span>${R.n}から おしらせまで あと</span><b></b><span>秒</span><img src="assets/img/fun/${R.img}.webp" alt="">`; document.body.append(cd); requestAnimationFrame(() => cd.classList.add("on")); }
         cd.querySelector("b").textContent = END - sec; return; }
       if (sec < END) return; clearInterval(iv); if (cd) cd.remove();

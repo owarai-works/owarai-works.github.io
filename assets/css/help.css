@@ -306,3 +306,5 @@ html body .hp-ph .ph-bg{left:auto!important;right:0!important;width:min(62%,560p
 @media (min-width:761px){html body .hp-ph .ph-bg{width:min(46%,620px)!important;background-size:150% auto!important;background-position:50% 9%!important}}
 html body .hp-ph .ph-bg{top:var(--hd,64px)!important;background-position:50% 2%!important}
 @media (max-width:760px){html body .hp-ph .ph-bg{top:58px!important;background-size:165% auto!important;background-position:50% 0!important}}
+/* 12-20 ユーザー「サポート内のページでは、突然出てくるモモエアオイキネコが出ないようにして」：降ってくるキャラ・ひょっこり・実況・お礼のカウントダウンを出さない */
+body[data-page="support"] :is(.fun-sky,.fun-peek,.jk,.thx-cd){display:none!important}

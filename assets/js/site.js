@@ -419,8 +419,10 @@ window.snsHTML = (cls = "") => `<div class="sns ${cls}">${SITE.sns.map(([k, u, n
     try {
       const fromMenu = document.body.classList.contains("menu-open");
       /* スマホのメニュー（赤い幕）が閉じているときは、もう一度閉じる動きはせず、幕を下ろした状態から開く */
-      if (fromMenu && window.owCurtainSet) { owCurtainSet(); setMenu(false); }
-      const [r] = await Promise.all([fetch(url, {credentials: "same-origin"}), !fromMenu && window.owCurtainClose ? owCurtainClose() : 0]); if (!r.ok) throw 0;
+      /* 12-20 ユーザー「サポート内のページでは、突然出てくるモモエアオイキネコが出ないようにして」：サポートへ行く・サポートから出るときは、シスターズのカットインを出さない */
+      const noCut = document.body.dataset.page === "support" || /(^|\/)(support|help)[\w-]*\.html/.test(url);
+      if (fromMenu && window.owCurtainSet && !noCut) { owCurtainSet(); setMenu(false); }
+      const [r] = await Promise.all([fetch(url, {credentials: "same-origin"}), !fromMenu && !noCut && window.owCurtainClose ? owCurtainClose() : 0]); if (!r.ok) throw 0;
       const doc = new DOMParser().parseFromString(await r.text(), "text/html"), nm = doc.querySelector("main"); if (!nm) throw 0;
       await Promise.all([...doc.querySelectorAll('link[rel="stylesheet"]')].map(l => loadCss(new URL(l.getAttribute("href"), url).href)));
       if (push) history.pushState({ow: 1}, "", url);

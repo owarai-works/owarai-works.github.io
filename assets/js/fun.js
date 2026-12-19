@@ -57,7 +57,7 @@
     const sky = document.createElement("div"); sky.className = "fun-sky"; sky.setAttribute("aria-hidden", "true"); document.body.prepend(sky);
     const small = () => innerWidth < 760;
     const drop = (first) => {
-      if (document.hidden || sky.childElementCount > (small() ? 7 : 14)) return;
+      if (document.hidden || document.body.dataset.page === "support" || sky.childElementCount > (small() ? 7 : 14)) return;
       const chibi = Math.random() < .55, n = chibi ? pick(CHIBI) : pick(PROPS);
       const w = chibi ? rnd(small() ? 54 : 70, small() ? 84 : 120) : rnd(small() ? 30 : 38, small() ? 46 : 62);
       const d = document.createElement("div"); d.className = "fun-f";
@@ -105,7 +105,7 @@
     let pi = Math.floor(Math.random() * PEEK.length), shown = 0, closed = false;
     try { closed = sessionStorage.getItem("ow-peek-off") === "1"; } catch (e) {}
     const peek = () => {
-      if (closed || document.hidden || shown >= 4 || document.querySelector(".fun-peek,.fb.open,.og-gate,.curtain:not(.done),.menu-open")) return;
+      if (closed || document.hidden || document.body.dataset.page === "support" || shown >= 4 || document.querySelector(".fun-peek,.fb.open,.og-gate,.curtain:not(.done),.menu-open")) return;
       const [img, txt, href] = PEEK[pi++ % PEEK.length], side = Math.random() < .5 ? "l" : "r";
       if (href[0] === "#" && !document.querySelector(href)) return;
       const el = document.createElement("div"); el.className = "fun-peek " + side; el.setAttribute("role", "status");
