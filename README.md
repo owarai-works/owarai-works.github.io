@@ -26,7 +26,7 @@ GitHub Pages でそのまま公開できる、ふつうの HTML のホームペ�
 - **X と YouTube**（11-22）：`site.js` の `SITE.sns`。トップの絵の中（data-sns）と、全ページのフッターにアイコン。
 - **やりたくなる仕かけ（11-22・assets/js/wow.js）**：開演の演出（毎回・約2.9秒・タップで飛ばせる）／お試しで1問（#try・見本の点数）／シスターズのカットイン（話題ごと・BGM ON なら声）／週間ランキングのリセットまでの残り時間（data-reset）／数字のカウントアップ。
 - **TOP（index.html）には PLAY・キャラクター・ムービーの欄を置かない**（11-22 ユーザー。PLAY とキャラクターは専用ページ、ムービーはトップの絵の「ムービーを見る」ボタンだけ）。
-- 画面写真はゲーム版2145で撮り直した（od_*・gs_*・pt_*・ss_*。新しく od_anaume・od_intv・ss_oni・ss_gp・ss_dan・ss_djroad・ss_gacha）。
+- 画面写真はゲーム版2715（12-19）で撮り直した（od_*・gs_*・pt_*・ss_*・fight_rank・mg/*。2倍の大きさ・縦横の比は前と同じ。ss_home_ios は 12月に撮った物のまま）。撮り方：ゲームの tools/appstore/explore_lib.js（見本のデータ）で 390×844 を開いて撮る。カスタムマッチの部屋は roomNS を何もしない物に置きかえると開ける。
 
 ### まだのこと・決めてもらうこと
 1. **X の自動投稿**：お笑い道場の公式 X アカウントをユーザーが作る → X の開発者キー4つ（環境の Network secrets：`X_API_KEY`・`X_API_SECRET`・`X_ACCESS_TOKEN`・`X_ACCESS_SECRET`、`api.x.com` を許可）。投稿の種類・時間・下書きにするかはユーザーの答え待ち。
