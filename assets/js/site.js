@@ -313,7 +313,10 @@ window.snsHTML = (cls = "") => `<div class="sns ${cls}">${SITE.sns.map(([k, u, n
       const close = snd => { if (snd) { play().then(ok => { if (ok) offWait(); }); } else { on = false; set(localStorage, KEY, "0"); paint(); offWait(); } g.classList.add("out"); setTimeout(() => g.remove(), 450); };
       g.querySelector(".og-go").onclick = () => close(true);
       g.querySelector(".og-mute").onclick = e => { e.stopPropagation(); close(false); };
-      g.onclick = e => { if (e.target === g) close(true); };
+      g.onclick = e => { if (e.target !== g) return; close(true);
+        /* 12-19 ユーザー「サポート、クリックしてもなにもない」：幕のまわり（箱の外）を押したときは、幕の下のリンク・ボタンもそのまま押す（1回目のクリックが消えないように） */
+        g.style.pointerEvents = "none"; const u = document.elementFromPoint(e.clientX, e.clientY), t = u && u.closest("a[href],button,summary,[role=tab]");
+        if (t && !g.contains(t)) setTimeout(() => t.click(), 0); };
     }
     /* トップの「タップで開演」の幕から使う */
     window.owBgm = {isOn: () => on, opPos: () => (playing && cur && cur.tr.isOp && ac) ? cur.tr.start + posNow() : -1, start: () => { if (on) start(); }, prime: () => { if (!AC || !on) return; if (!ac) { ac = new AC(); bus = ac.createGain(); bus.gain.value = 0; const mst = ac.createGain(); mst.gain.value = 1; bus.connect(mst); mst.connect(ac.destination);  /* 11-22 ユーザー「MAXを今より70%下げて」→さらに「今の半分」：いちばん大きくしても最初の15% */ } unlock(); try { ac.resume(); } catch (e) {} }, hush: () => { const w = playing; stop(); return w; }, resume: () => { if (on && !playing) play(); }, play: () => { if (on) play().then(ok => { if (ok) offWait(); }); }, off: () => { if (!on) return; on = false; set(localStorage, KEY, "0"); paint(); stop(); offWait(); }};
