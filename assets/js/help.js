@@ -44,30 +44,32 @@
   const mailBtn = topic => `<a class="hp-mail" href="support.html#contact" data-mail="${esc(topic || "")}"><span aria-hidden="true">✉</span>メールで問い合わせる</a>`;
 
   /* ---- 部品 ---- */
+  /* 12-20 見やすく：長い分類名は「・」のところだけで改行する（CSS の word-break:keep-all と組で使う） */
+  const wb = t => esc(t).replace(/・/g, "・<wbr>").replace(/（/g, "<wbr>（");
   const searchBox = (q = "") => `<form class="hp-search" role="search" action="help.html"><label class="sr" for="hpq">質問をさがす</label><span class="hp-sic" aria-hidden="true"></span><input id="hpq" name="q" type="search" value="${esc(q)}" placeholder="例：機種変更、ガチャ 確率、回答回数" autocomplete="off" enterkeyhint="search"><button type="submit">さがす</button></form>`;
   const artLink = a => { const C = H.cat(a.c); return `<li><a href="${aUrl(a.id)}"><small>${C.i} ${esc(C.n)}</small><span>${esc(a.t)}</span></a></li>`; };
   const catCard = C => { const L = H.ARTS.filter(a => a.c === C.id);
-    return `<article class="hp-cat" id="cat-${C.id}"><a class="hp-cat-hd" href="${cUrl(C.id)}"><i aria-hidden="true">${C.i}</i><span><b>${esc(C.n)}</b><small>${esc(C.d)}</small></span></a><ul>${L.slice(0, 3).map(a => `<li><a href="${aUrl(a.id)}">${esc(a.t)}</a></li>`).join("")}</ul><a class="hp-more" href="${cUrl(C.id)}">ほかの質問も見る（全${L.length}件）<span aria-hidden="true">→</span></a></article>`; };
+    return `<article class="hp-cat" id="cat-${C.id}"><a class="hp-cat-hd" href="${cUrl(C.id)}"><i aria-hidden="true">${C.i}</i><span><b>${wb(C.n)}</b><small>${wb(C.d)}</small></span></a><ul>${L.slice(0, 3).map(a => `<li><a href="${aUrl(a.id)}">${esc(a.t)}</a></li>`).join("")}</ul><a class="hp-more" href="${cUrl(C.id)}"><span>全${L.length}件の質問を見る</span><i aria-hidden="true">→</i></a></article>`; };
   const crumb = items => `<nav class="hp-crumb" aria-label="現在地"><a href="support.html">サポート</a>${items.map(([n, u]) => `<span aria-hidden="true">›</span>${u ? `<a href="${u}">${esc(n)}</a>` : `<b>${esc(n)}</b>`}`).join("")}</nav>`;
   const stillBox = topic => `<section class="hp-still"><img src="assets/img/face_aoi.webp" alt="" width="64" height="64"><div><h2>解決しないときは</h2><p>下のボタンを押すと、<b>書くこと（芸名・ID・機種・起きたこと）</b>が入った状態でメールが開きます。</p><ul><li>起きた<b>日時</b>と、どの<b>画面</b>か</li><li><b>スクリーンショット</b>（あれば）</li><li>コイン・アイテムがなくなったときは、<b>何がいくつ</b>なくなったか</li></ul>${mailBtn(topic)}<p class="hp-mail-addr">メール：<span data-contact>サポートのページの「お問い合わせ」をご覧ください</span></p></div></section>`;
-  const sideCats = cur => `<aside class="hp-side"><h2>質問の分類</h2><ul>${H.CATS.map(C => `<li><a href="${cUrl(C.id)}"${C.id === cur ? ' aria-current="page"' : ""}><i aria-hidden="true">${C.i}</i>${esc(C.n)}<small>${H.ARTS.filter(a => a.c === C.id).length}</small></a></li>`).join("")}</ul></aside>`;
+  const sideCats = cur => `<aside class="hp-side"><h2>質問の分類</h2><ul>${H.CATS.map(C => `<li><a href="${cUrl(C.id)}"${C.id === cur ? ' aria-current="page"' : ""}><i aria-hidden="true">${C.i}</i><span>${wb(C.n)}</span><small>${H.ARTS.filter(a => a.c === C.id).length}</small></a></li>`).join("")}</ul></aside>`;
   const listItems = L => L.map(a => `<li><a href="${aUrl(a.id)}"><span><small>${H.cat(a.c).i} ${esc(H.cat(a.c).n)}</small>${esc(a.t)}</span><i aria-hidden="true">›</i></a></li>`).join("");
 
   /* ---- 中身（HTML の文字）を作る：tools/build_help.js と、検索の結果で使う ---- */
   const R = {
     home: () => `<div class="hp-hero">${searchBox()}<p class="hp-hint">言葉を入れると、すぐに答えをさがします</p><div class="hp-live" id="hplive" hidden></div></div>
-<section class="hp-sec"><h2 class="hp-h"><i aria-hidden="true">★</i>よく見られている質問</h2><ul class="hp-pop">${H.POP.map(id => artLink(H.byId[id])).join("")}</ul></section>
-<section class="hp-sec"><h2 class="hp-h"><i aria-hidden="true">≡</i>分類から質問をさがす</h2><div class="hp-cats">${H.CATS.map(catCard).join("")}</div></section>`,
+<section class="hp-sec"><h2 class="hp-h"><small lang="en">POPULAR</small>よく見られている質問</h2><ul class="hp-pop">${H.POP.map(id => artLink(H.byId[id])).join("")}</ul></section>
+<section class="hp-sec"><h2 class="hp-h"><small lang="en">CATEGORIES</small>分類から質問をさがす</h2><div class="hp-cats">${H.CATS.map(catCard).join("")}</div></section>`,
     art: A => { const C = H.cat(A.c), same = H.ARTS.filter(x => x.c === A.c && x.id !== A.id), rel = A.r.map(id => H.byId[id]).filter(Boolean);
       return `<div class="hp-top">${crumb([[C.n, cUrl(C.id)], [A.t]])}${searchBox()}</div>
-<div class="hp-grid"><div class="hp-main"><article class="hp-art"><p class="hp-art-cat"><a href="${cUrl(C.id)}">${C.i} ${esc(C.n)}</a></p><h1>${esc(A.t)}</h1><p class="hp-upd">最終更新：<time datetime="${A.u}">${ymd(A.u)}</time></p><div class="hp-body">${A.b}</div></article>
+<div class="hp-grid"><div class="hp-main"><article class="hp-art"><div class="hp-meta"><a class="hp-chip" href="${cUrl(C.id)}"><i aria-hidden="true">${C.i}</i>${wb(C.n)}</a><p class="hp-upd">最終更新 <time datetime="${A.u}">${ymd(A.u)}</time></p></div><h1>${esc(A.t)}</h1><div class="hp-body">${A.b}</div></article>
 ${rel.length ? `<section class="hp-rel"><h2>関連する質問</h2><ul>${rel.map(artLink).join("")}</ul></section>` : ""}
 ${stillBox(A.t)}
-${same.length ? `<section class="hp-rel hp-same"><h2>${C.i} ${esc(C.n)} のほかの質問</h2><ul>${same.map(a => `<li><a href="${aUrl(a.id)}"><span>${esc(a.t)}</span></a></li>`).join("")}</ul></section>` : ""}</div>${sideCats(A.c)}</div>`; },
+${same.length ? `<section class="hp-rel hp-same"><h2><small>${C.i} ${wb(C.n)}</small>この分類のほかの質問</h2><ul>${same.map(a => `<li><a href="${aUrl(a.id)}"><span>${esc(a.t)}</span></a></li>`).join("")}</ul></section>` : ""}</div>${sideCats(A.c)}</div>`; },
     cat: C => { const L = H.ARTS.filter(a => a.c === C.id);
-      return `<div class="hp-top">${crumb([[C.n]])}${searchBox()}</div><div class="hp-grid"><div class="hp-main"><div class="hp-art"><h1 class="hp-cat-h1"><i aria-hidden="true">${C.i}</i>${esc(C.n)}</h1><p class="hp-upd">${esc(C.d)}・${L.length}件</p><ul class="hp-list">${L.map(a => `<li><a href="${aUrl(a.id)}"><span>${esc(a.t)}</span><i aria-hidden="true">›</i></a></li>`).join("")}</ul></div>${stillBox("")}</div>${sideCats(C.id)}</div>`; },
+      return `<div class="hp-top">${crumb([[C.n]])}${searchBox()}</div><div class="hp-grid"><div class="hp-main"><div class="hp-art"><header class="hp-art-hd"><i aria-hidden="true">${C.i}</i><div><h1>${wb(C.n)}</h1><p>${wb(C.d)}<span>${L.length}件</span></p></div></header><ul class="hp-list">${L.map(a => `<li><a href="${aUrl(a.id)}"><span>${esc(a.t)}</span><i aria-hidden="true">›</i></a></li>`).join("")}</ul></div>${stillBox("")}</div>${sideCats(C.id)}</div>`; },
     list: q => { const L = q ? search(q) : H.ARTS;
-      return `<div class="hp-top">${crumb([[q ? "検索結果" : "質問の一覧"]])}${searchBox(q || "")}</div><div class="hp-grid"><div class="hp-main"><div class="hp-art"><h1 class="hp-cat-h1">${q ? `「${esc(q)}」の検索結果` : "質問の一覧"}</h1><p class="hp-upd">${L.length}件</p>${q && !L.length ? `<p class="hp-none">見つかりませんでした。言葉を短くするか、ちがう言い方でためしてください（例：「機種変更」「確率」）。</p>` : ""}<ul class="hp-list">${listItems(L)}</ul></div>${stillBox("")}</div>${sideCats("")}</div>`; },
+      return `<div class="hp-top">${crumb([[q ? "検索結果" : "質問の一覧"]])}${searchBox(q || "")}</div><div class="hp-grid"><div class="hp-main"><div class="hp-art"><header class="hp-art-hd hp-art-hd-s"><div><h1>${q ? `「${esc(q)}」の検索結果` : "質問の一覧"}</h1><p><span>${L.length}件</span></p></div></header>${q && !L.length ? `<p class="hp-none">見つかりませんでした。言葉を短くするか、ちがう言い方でためしてください（例：「機種変更」「確率」）。</p>` : ""}<ul class="hp-list">${listItems(L)}</ul></div>${stillBox("")}</div>${sideCats("")}</div>`; },
     aUrl, cUrl, plain
   };
   H.R = R;
