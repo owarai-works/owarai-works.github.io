@@ -1,16 +1,11 @@
 {
- "updated": "2026-11-22 16:34",
- "month": "2026年11月",
- "week": "11/16〜",
+ "updated": "2026-12-20 19:11",
+ "month": "2026年12月",
+ "week": "12/14〜",
  "rate": {
   "week": [],
   "month": [],
-  "all": [
-   {
-    "rank": 1,
-    "v": 1476
-   }
-  ]
+  "all": []
  },
  "oni": {
   "week": [],
@@ -19,26 +14,16 @@
  },
  "gp": null,
  "hall": {
-  "week": [
-   {
-    "pic": "assets/img/odai/umi.webp",
-    "odai": "",
-    "text": "家賃高すぎや、",
-    "score": 83.5,
-    "likes": 0,
-    "kind": "b",
-    "at": 1793906208273
-   }
-  ],
+  "week": [],
   "month": [
    {
-    "pic": "assets/img/odai/umi.webp",
+    "pic": "assets/img/odai/adana_179.webp",
     "odai": "",
-    "text": "家賃高すぎや、",
-    "score": 83.5,
+    "text": "太っちょ自宅警備員",
+    "score": 81,
     "likes": 0,
     "kind": "b",
-    "at": 1793906208273
+    "at": 1796499258464
    }
   ],
   "all": [
@@ -50,6 +35,15 @@
     "likes": 0,
     "kind": "b",
     "at": 1793906208273
+   },
+   {
+    "pic": "assets/img/odai/adana_179.webp",
+    "odai": "",
+    "text": "太っちょ自宅警備員",
+    "score": 81,
+    "likes": 0,
+    "kind": "b",
+    "at": 1796499258464
    }
   ]
  }
