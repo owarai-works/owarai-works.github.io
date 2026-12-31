@@ -87,7 +87,7 @@ GitHub Pages でそのまま公開できる、ふつうの HTML のホームペ�
 - `assets/js/prep.js` の `PREP = true` のあいだは、どのページも「ただいま準備中！」だけが出る。BGM も流さない。
 - 運営だけ中身を見る：`https://owarai-works.github.io/?preview=nandeyanen` で開く（そのタブを閉じるまで幕なし。タブを閉じたら、また準備中の幕が出る）。
 - 準備中は全ページ `<meta name="robots" content="noindex,nofollow">`（検索に出さない）。
-- **公開するとき**：`PREP = false` にして、robots を元に戻す（index.html・game.html・characters.html・news.html・support.html・privacy.html・terms.html・tokushoho.html は `index,follow,max-image-preview:large`、article.html と 404.html は `noindex,follow`）。
+- **公開するとき**：`bash tools/bump.sh --open`（PREP を false にして、全ページの robots・sitemap.xml を決まりどおりに書きかえる）→ コミットして公開。準備中に戻すときは `--close`。
 
 ## ランキング・殿堂（ゲームと連動・毎日自動更新）
 - 表示：トップの「ゲームと連動！ランキングと殿堂」（レート TOP5＋殿堂3件）と、専用ページ `banzuke.html`（レート／1先の鬼／笑神グランプリのタブ・週間／月間／永世・上位50）、`hall.html`（みんなの殿堂・30件）。全部 `assets/js/ranking.js` が `assets/data/ranking.json` を読む。芸名は出さない（ユーザーの希望）。
@@ -125,3 +125,15 @@ GitHub Pages でそのまま公開できる、ふつうの HTML のホームペ�
 - CSS で画面の幅・高さを使うときは、`3vw` ではなく `calc(var(--vw,1vw)*3)`、画面いっぱいは `calc(100vw / var(--z,1))` と書く。
 - **文字の大きさ・強弱・余白**：パソコンは `assets/css/type.css` にまとめてある（見出し54・決めのひと言48・カード見出し34/28・説明27・本文24・注意書き20）。スマホには効かない。
 - HOME の「お試しで1問」「数字で見る お笑い道場」は、ユーザーの希望で消した。
+
+## 検索・AI検索の対策（01-01 ユーザー「ボケて・大喜利・お笑い道場で上に来るように」）
+- **HTML を直したら、公開の前に毎回 `bash tools/bump.sh`**（?v= の番号・サポート・読みもの・お知らせの記事・robots・sitemap.xml・llms.txt を全部そろえる）。
+- 読みもの4ページ（`ogiri.html`＝大喜利とは・`odai.html`＝お題集・`boke.html`＝画像でボケて・`tsukkomi.html`＝ツッコミとは）は手で直さない。中身は `tools/seo/pages.js`、お題は `tools/seo/odai.json`（ゲームの OOGIRI・ARUARU・ANAUME から。ほかの作品の名前が入ったお題は外す）、見た目は `assets/css/guide.css`。
+- お知らせは `news-data.js` に足すと `news-<id>.html` ができる（前の `article.html?id=` は、そこへ送るだけ）。
+- トップの「お笑い道場 なんでやねん とは？」（`#about`）の質問は、head の FAQPage と同じ文にそろえる。
+- 「ボケて（bokete）」は別の会社の有名なサービス。まぎらわしい書き方はしない（boke.html と llms.txt に「関係ない」と書いてある）。うその評価・かくし文字・同じ言葉のくり返しは入れない（検索から消される）。
+
+## 格闘のとどめ・ドキドキ演出の動画（01-01・ゲーム版2988）
+- トップとゲーム紹介の `#waza`・`#doki`。動きは `assets/js/waza.js`、動画は `assets/vid/fin_<キャラ>.mp4`・`doki_pt.mp4`・`doki_hall.mp4`、顔とはじめの絵は `assets/img/dot/`（顔はゲームの img/dotfx から切り出し）。
+- 撮り方：ゲームを `python3 -m http.server 8123` で開き、とどめ＝docs/mock/dotfx_1778/shiken/lv.js で CPU 戦を始め、Playwright の clock を止めて 40ms ずつ進めて撮る（自分の体力25％・相手40・72点の答え）。ドキドキ＝`dkFx(...)` の `frame(時刻)` を1枚ずつ撮る。8人のうち気猫と葵のほかは、名前の行をかくして撮った（相手の名前が合わないため）。
+- とどめの演出は、いまは CPU との格闘だけ。人との対戦にも入ったら、`#waza` の「※この演出は…」を消す。

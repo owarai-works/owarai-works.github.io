@@ -65,6 +65,7 @@ window.snsHTML = (cls = "") => `<div class="sns ${cls}">${SITE.sns.map(([k, u, n
           <a href="index.html">ホーム</a><a href="news.html">お知らせ</a><a href="game.html">ゲーム紹介</a>
           <a href="characters.html">キャラクター</a><a href="support.html">サポート</a><a href="terms.html">利用規約</a>
           <a href="banzuke.html">ランキング</a><a href="hall.html">みんなの殿堂</a><a href="privacy.html">プライバシーポリシー</a><a href="tokushoho.html">特定商取引法・資金決済法に基づく表示</a>
+          <a href="ogiri.html">大喜利とは？</a><a href="odai.html">大喜利のお題集</a><a href="boke.html">画像でボケて！</a><a href="tsukkomi.html">ツッコミとは？</a>
         </nav>
       </div>
       <div class="ft-bottom">
@@ -343,7 +344,7 @@ window.snsHTML = (cls = "") => `<div class="sns ${cls}">${SITE.sns.map(([k, u, n
 
   /* ---------- お知らせ ---------- */
   const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
-  window.newsItemHTML = (n, i = 0) => `<a class="news-item rv d${Math.min(i, 4)}" href="article.html?id=${encodeURIComponent(n.id)}"><time datetime="${n.date.replace(/\./g, "-")}">${n.date}</time><span class="tag ${n.tag}">${NEWS_TAG[n.tag] || "お知らせ"}</span><h3>${esc(n.title)}</h3><span class="go" aria-hidden="true">→</span></a>`;
+  window.newsItemHTML = (n, i = 0) => `<a class="news-item rv d${Math.min(i, 4)}" href="news-${encodeURIComponent(n.id)}.html"><time datetime="${n.date.replace(/\./g, "-")}">${n.date}</time><span class="tag ${n.tag}">${NEWS_TAG[n.tag] || "お知らせ"}</span><h3>${esc(n.title)}</h3><span class="go" aria-hidden="true">→</span></a>`;
   $$("[data-news-latest]").forEach(el => { el.innerHTML = (window.NEWS || []).slice(0, +el.dataset.newsLatest || 3).map(newsItemHTML).join(""); watchReveal(el); });
   /* ---------- ページを移っても BGM を止めない：リンクを押したら、ページを読み直さずに中身（main）だけ入れかえる ---------- */
   window.owHydrate = (root = document) => {
@@ -402,7 +403,7 @@ window.snsHTML = (cls = "") => `<div class="sns ${cls}">${SITE.sns.map(([k, u, n
     if (!matchMedia("(min-width:1024px)").matches) return;
     const W = document.createTreeWalker(root || document.body, NodeFilter.SHOW_TEXT), done = new Set();
     while (W.nextNode()) { const e = W.currentNode.parentElement; if (!e || done.has(e) || !W.currentNode.textContent.trim()) continue; done.add(e);
-      if (e.closest(".hero,.hd,.sp-menu,.bgm,.bgm-vol,.bgm-tip,.og-gate,.hero-side,.marquee,svg,.rk-tabs,.sec-hd .en,.pd-base,.hsl-nav,.hp")) continue;
+      if (e.closest(".hero,.hd,.sp-menu,.bgm,.bgm-vol,.bgm-tip,.og-gate,.hero-side,.marquee,svg,.rk-tabs,.sec-hd .en,.pd-base,.hsl-nav,.hp,.gd")) continue;
       if (parseFloat(getComputedStyle(e).fontSize) < 20) { e.style.fontSize = "20px"; e.dataset.minf = "1"; } }
   }
   window.owMinFont = owMinFont;

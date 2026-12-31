@@ -3121,3 +3121,57 @@ html.snap main,html.snap footer.ft{transition:none!important;opacity:1!important
 
 /* 12-19 ユーザー：TOP以外はスクロールで出す動きなし（site.js の rv-off） */
 html.rv-off .rv{opacity:1!important;transform:none!important;transition:none!important}
+
+/* ===== 01-01 格闘のとどめの演出・ドキドキ演出（waza.js） ===== */
+.wz{display:grid;gap:18px;max-width:980px;margin-inline:auto;--wc:#e8a400}
+.wz-tv{position:relative;overflow:hidden;background:#120a18;border:5px solid var(--ink);border-radius:20px;box-shadow:7px 7px 0 var(--wc)}
+.wz-v{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+main .wz-cap{display:flex;align-items:center;justify-content:center;gap:4px 8px;margin:0;padding:8px 6px;white-space:nowrap;background:#fff;color:var(--ink);border-top:4px solid var(--ink);font-weight:900;font-size:14px;line-height:1.4}
+.wz-cap b{padding:1px 8px;background:var(--wc);color:#fff;border-radius:6px;font-size:.9em}
+.wz-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.wz-b{position:relative;display:flex;flex-direction:column;align-items:center;padding:8px 4px 7px;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--ink);cursor:pointer;font:inherit;transition:transform .15s}
+.wz-b img{width:min(72%,64px);aspect-ratio:1;height:auto;object-fit:contain;object-position:bottom;image-rendering:pixelated}
+.wz-b b{font-size:12px;font-weight:900;line-height:1.3;white-space:nowrap}
+.wz-b.on{background:var(--wc);box-shadow:3px 3px 0 #fff,3px 3px 0 3px var(--ink);transform:translateY(-3px)}
+.wz-b.on b{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.55)}
+main .wz-note{margin:18px auto 0;text-align:center;font-weight:800;font-size:14px;line-height:1.7;color:var(--ink)}
+.wz-note small{display:block;font-size:12px;font-weight:700}
+main>section.sec.dokisec{background:radial-gradient(80% 60% at 50% 45%,#7b1140,#2b0826 60%,#12030f)!important;border-top:4px solid var(--ink)}
+main>section.sec.dokisec .sec-hd h2{color:#fff!important}
+main>section.sec.dokisec .sec-hd p{color:#ffe3ee!important}
+html body main>section.sec.dokisec .sec-hd .en{color:#ff4f8f!important;-webkit-text-fill-color:#ff4f8f}
+@media (max-width:360px){main .wz-cap{font-size:12.5px}main .wz-note{font-size:12.5px}}
+.dk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);gap:36px;align-items:center;max-width:1160px;margin-inline:auto}
+.dk-ph{position:relative;margin:0}
+.dk-ph video{display:block;width:100%;height:auto;aspect-ratio:390/844;object-fit:cover;background:#000;border:5px solid #fff;border-radius:28px;box-shadow:0 0 0 4px var(--ink),0 0 40px rgba(255,64,128,.65)}
+.dk-ph figcaption{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%) rotate(-2deg);white-space:nowrap;padding:5px 16px;background:var(--gold);color:var(--ink);border:3px solid var(--ink);border-radius:999px;font-weight:900;font-size:14px}
+.dk-ph figcaption b{margin-left:.4em;color:var(--shu-d);font-size:1.15em}
+.dk-pts{display:grid;gap:16px;margin:0;padding:0;list-style:none}
+.dk-pts li{padding:18px 20px;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 #ff4f97}
+.dk-pts b{display:block;font-size:18px;font-weight:900;color:#c9104f}
+.dk-pts span{display:block;margin-top:4px;font-size:14px;font-weight:700;line-height:1.65}
+.dk-pts em{font-style:normal;color:#c9104f}
+@media (max-width:760px){
+  .dk{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 16px}
+  .dk-pts{grid-column:1/-1;order:3;gap:8px}
+  .dk-pts li{padding:9px 14px}
+  .dk-pts b{font-size:15px}.dk-pts span{font-size:13px;margin-top:0;line-height:1.5}
+  .dk-ph video{border-width:3px;border-radius:18px}
+  .dk-ph figcaption{font-size:12px;padding:3px 12px}
+  html.snap .dk-ph video{aspect-ratio:390/700}
+}
+
+/* ===== 01-01 お笑い道場とは（トップの下のほう） ===== */
+.ab{display:grid;gap:18px;max-width:1000px;margin-inline:auto}
+.ab-faq{display:grid;gap:10px}
+.ab-faq details{background:#fff;border:3px solid var(--ink);border-radius:14px}
+.ab-faq summary{display:flex;align-items:center;gap:.6em;padding:12px 16px;font-size:15px;font-weight:900;line-height:1.5;cursor:pointer;list-style:none}
+.ab-faq summary::-webkit-details-marker{display:none}
+.ab-faq summary::before{content:"Q";color:var(--shu-d)}
+.ab-faq summary::after{content:"＋";margin-left:auto;color:var(--shu-d)}
+.ab-faq [open] summary::after{content:"−"}
+main .ab-faq p{margin:0;padding:0 16px 14px 2.6em;font-size:14px;font-weight:600;line-height:1.75;color:var(--ink)}
+.ab-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.ab-links a{display:flex;flex-direction:column;align-items:center;height:100%;padding:12px 6px;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);text-align:center;text-decoration:none}
+.ab-links a:hover{background:var(--gold)}
+.ab-links i{font-size:26px;font-style:normal;line-height:1.3}.ab-links b{font-size:14px;font-weight:900}.ab-links small{font-size:11.5px;font-weight:700;line-height:1.5}
