@@ -300,7 +300,7 @@ html body main .hp :is(.hp-cat-hd,.hp-side,.hp-chip,.hp-art-hd,.hp-rel h2 small)
 }
 /* help.html の上の帯は短く */
 .hp-ph-s{padding-bottom:26px!important}
-.hp-ph-s .en{font-size:clamp(56px,10vw,110px)!important}
+.hp-ph-s .en{font-size:clamp(56px,calc(var(--vw,1vw)*10),110px)!important}
 /* 12-20 ユーザー「上の葵の顔が映る様にして右に設置して」：サポート（support.html・help-*.html）の上の帯は、葵の顔のあたりを右側に大きく出す */
 html body .hp-ph .ph-bg{left:auto!important;right:0!important;width:min(62%,560px)!important;background-size:170% auto!important;background-position:50% 7%!important;background-repeat:no-repeat!important;animation:none!important;transform:none!important}
 @media (min-width:761px){html body .hp-ph .ph-bg{width:min(46%,620px)!important;background-size:150% auto!important;background-position:50% 9%!important}}

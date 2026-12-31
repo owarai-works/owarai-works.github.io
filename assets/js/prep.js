@@ -1,3 +1,15 @@
+/* ---------- パソコンの大きさ合わせ（12-31 ユーザー「私のノートパソコンの50％表示がちょうどよい」） ----------
+   幅1024px以上は、画面の幅に対していつも同じ割合で見せる。基準は幅2880px（14型ノートの50％表示）で1.25倍。
+   だから、どのパソコンでも・ブラウザの拡大率が100％でも50％でも、同じ見え方になる。
+   ・--z … ページ全体の倍率（pop.css の html{zoom:var(--z)}）　・--vw / --vh … 「画面の1％」を、その倍率に合わせて直した長さ */
+(() => {
+  const R = document.documentElement, set = () => {
+    if (innerWidth < 1024) { ["--z", "--vw", "--vh"].forEach(k => R.style.removeProperty(k)); return; }
+    const z = Math.min(2.5, Math.max(matchMedia("(pointer:coarse)").matches ? .75 : .6, innerWidth / 2304));
+    R.style.setProperty("--z", z.toFixed(4)); R.style.setProperty("--vw", (innerWidth / z / 80).toFixed(3) + "px"); R.style.setProperty("--vh", (innerHeight / z / 80).toFixed(3) + "px");
+  };
+  set(); addEventListener("resize", set);
+})();
 /* =========================================================
    公開前の「準備中」の幕
    ・PREP を false にすると、ふつうに公開される

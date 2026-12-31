@@ -21,7 +21,7 @@
 .fun-sky{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 .fun-f{position:absolute;top:-180px;will-change:transform;animation:funFall linear forwards}
 .fun-f img{display:block;width:100%;height:auto;animation:funSway ease-in-out infinite alternate;filter:drop-shadow(3px 4px 0 rgba(28,16,18,.25))}
-@keyframes funFall{to{transform:translateY(calc(100vh + 360px))}}
+@keyframes funFall{to{transform:translateY(calc(100vh / var(--z,1) + 360px))}}
 @keyframes funSway{from{transform:rotate(-14deg) translateX(-14px)}to{transform:rotate(14deg) translateX(14px)}}
 .fun-boom{position:fixed;z-index:95;pointer-events:none;transform:translate(-50%,-50%)}
 .fun-boom b{display:block;white-space:nowrap;font-family:var(--f-disp);font-weight:400;font-size:clamp(22px,3vw,34px);color:var(--gold);-webkit-text-stroke:2.5px var(--ink);paint-order:stroke fill;text-shadow:4px 4px 0 var(--shu);animation:funBoom .9s cubic-bezier(.2,1.6,.4,1) forwards}

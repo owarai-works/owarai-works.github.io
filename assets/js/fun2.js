@@ -37,7 +37,7 @@ html.tod-night .hero-bg img,html.tod-late .hero-bg img{filter:brightness(.82) sa
 .tod-badge.on{opacity:1;transform:none}
 .season-fx{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 .season-fx i{position:absolute;top:-40px;animation:sFall linear forwards}
-@keyframes sFall{to{transform:translate(var(--dx),calc(100vh + 80px)) rotate(var(--rot))}}
+@keyframes sFall{to{transform:translate(var(--dx),calc(100vh / var(--z,1) + 80px)) rotate(var(--rot))}}
 .season-fx .fw{position:absolute;width:6px;height:6px;border-radius:50%;animation:fwBoom 1.4s ease-out forwards}
 @keyframes fwBoom{0%{box-shadow:0 0 0 0 currentColor;opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(1)}}
 .ev-badge{position:absolute;left:calc(100% - 18px);top:-6px;font-size:22px;line-height:1;transform:rotate(12deg);filter:drop-shadow(1px 1px 0 #fff)}

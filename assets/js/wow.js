@@ -1,7 +1,7 @@
 /* =========================================================
    トップを「超やりたくなる」ページにする仕かけ（11-22 ユーザー）
    1 開演の演出（毎回・約2.5秒・タップで飛ばせる）：幕が開く → シスターズ3人が飛び出す → 「なんでやねん！」のハンコ → 紙吹雪 → AI SCORE 0→98点
-   2 お試しで1問（#try）：お題の絵＋3つの答えから選ぶ → シスターズが採点（見本の点数）→ アプリへ
+   2（お試しで1問は、12-31 ユーザーの希望で消した）
    3 シスターズが話しかける：話題が画面に入るたびに、横からシスターズがカットイン（BGM が ON なら声も）
    4 残り時間：週間ランキングのリセット（毎週月曜0時・日本時間）まで あと○日○時間○分
    5 数字のカウントアップ：数字の欄が画面に入るたびに、0から勢いよく数えて「ポン」とはねる
@@ -74,37 +74,10 @@
       if (t - t0 < 2200 && cv.isConnected) requestAnimationFrame(f); }; requestAnimationFrame(f);
   }
 
-  /* ---------- 2 お試しで1問 ---------- */
-  const TRY = {pic: "assets/img/odai/sushi.webp", odai: "回転寿司に来てみたら……", ans: [
-    {t: "すみません、サーモンの隣の人ください", s: 98, k: "kineko", f: "laugh", v: "high1", c: "ちょっと待って、お腹よじれる〜！満点級やん！"},
-    {t: "皿が全部、自分の顔だった", s: 82, k: "momoe", f: "smile", v: "pass1", c: "ふふっ、こわいけどおもしろいわぁ〜"},
-    {t: "寿司が回ってない", s: 41, k: "aoi", f: "angry", v: "fail1", c: "それはただの寿司屋や！もうひとひねり！"}]};
-  function tryMount(){
-    const box = $("#try-box"); if (!box || box.dataset.on) return; box.dataset.on = "1";
-    const draw = () => { box.innerHTML = `<figure class="try-pic"><img src="${TRY.pic}" alt="お題の絵"><figcaption>${TRY.odai}</figcaption></figure>
-      <p class="try-q">あなたなら、どう答える？<small>1つ選んでタップ！</small></p>
-      <div class="try-ans">${TRY.ans.map((a, i) => `<button type="button" data-i="${i}">${a.t}</button>`).join("")}</div>`;
-      $$(".try-ans button", box).forEach(b => b.onclick = () => judge(+b.dataset.i)); };
-    const judge = i => { const a = TRY.ans[i]; sfx("click"); window.owTrack && owTrack("try_answer", {i});
-      box.innerHTML = `<div class="try-res"><img class="try-face" src="assets/img/ex/${a.k}_${a.f}0.webp?v=11221818" alt=""><div class="try-sc"><small>AI SCORE</small><b><i>0</i>点</b></div>
-        <p class="try-ct">「${a.t}」</p><p class="try-cm">${a.c}</p>
-        <p class="try-go">本物のゲームでは、<b>自分の言葉</b>で答えて、<b>AIが本気で採点</b>！</p>
-        <div class="try-btns"><span data-store="lg"></span><button type="button" class="btn ghost try-again">もう1回えらぶ</button></div></div>`;
-      if (window.owHydrate) owHydrate(box);
-      const el = $(".try-sc i", box), t0 = performance.now(); const f = t => { const k = Math.min(1, (t - t0) / 900); el.textContent = Math.round(a.s * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(f); else $(".try-sc", box).classList.add("pop"); }; requestAnimationFrame(f);
-      voice(a.k, a.v); if (a.s >= 90) confettiIn(box);
-      $(".try-again", box).onclick = draw; };
-    draw();
-  }
-  function confettiIn(el){ const cv = document.createElement("canvas"); cv.className = "try-cf"; el.append(cv); const r = el.getBoundingClientRect();
-    const ctx = cv.getContext("2d"), W = cv.width = r.width, H = cv.height = r.height, C = ["#ffc61a", "#ff3b2f", "#ff7fb0", "#2f6fd6"];
-    const P = Array.from({length: 70}, () => ({x: W / 2, y: H * .3, vx: (Math.random() - .5) * 12, vy: -Math.random() * 10 - 3, r: Math.random() * 6 + 3, c: C[Math.random() * 4 | 0]}));
-    const t0 = performance.now(); const f = t => { ctx.clearRect(0, 0, W, H); P.forEach(p => { p.vy += .4; p.x += p.vx; p.y += p.vy; ctx.fillStyle = p.c; ctx.fillRect(p.x, p.y, p.r, p.r / 2); }); if (t - t0 < 1800) requestAnimationFrame(f); else cv.remove(); }; requestAnimationFrame(f); }
-
   /* ---------- 3 シスターズのカットイン ---------- */
   const CUT = {news: ["kineko", "smile", "intro", "最新情報、見ていってな〜！"], fit: ["momoe", "smile", "pass1", "1つでも当てはまったら、もう仲間やね〜"],
-    facts: ["kineko", "laugh", "high1", "数字で見ても、ボリュームすごいやろ！"], point: ["aoi", "smile", "attack", "ここがアツい！見逃したらあかんで"],
-    try: ["kineko", "surprise", "special", "ほら、1問だけ答えてみて！"], odai: ["momoe", "laugh", "high1", "お題は12種類！毎日ちがうよ〜"],
+    point: ["aoi", "smile", "attack", "ここがアツい！見逃したらあかんで"],
+    odai: ["momoe", "laugh", "high1", "お題は12種類！毎日ちがうよ〜"],
     gassen: ["aoi", "angry", "attack", "お題合戦、受けて立つで！"], ranking: ["kineko", "laugh", "win", "ランキング1位、狙ってこ！"], minigame: ["momoe", "smile", "pass1", "ミニゲームでひと休みしよ〜"]};
   let cutT = 0, lastCut = 0;
   function cutIn(id){
@@ -140,12 +113,12 @@
   }
 
   /* ---------- 6 見出しの横からシスターズがのぞく・話題ごとの小さな仕かけ ---------- */
-  const PEEK = {news: ["kineko", "smile", "l"], fit: ["momoe", "laugh", "r"], facts: ["kineko", "surprise", "l"], point: ["aoi", "smile", "r"], try: ["momoe", "smile", "l"],
+  const PEEK = {news: ["kineko", "smile", "l"], fit: ["momoe", "laugh", "r"], point: ["aoi", "smile", "r"],
     odai: ["kineko", "laugh", "r"], gassen: ["aoi", "angry", "l"], ranking: ["momoe", "surprise", "r"], minigame: ["kineko", "smile", "l"]};
   function peeks(){
     if (document.body.dataset.page !== "home") return;
     Object.entries(PEEK).forEach(([id, [k, f, side]]) => { const hd = document.querySelector(`#${id} .sec-hd`); if (!hd || hd.querySelector(".sec-sis")) return;
-      const im = document.createElement("img"); im.className = `sec-sis ${side}`; im.src = `assets/img/ex/${k}_${f}0.webp?v=11221818`; im.alt = ""; im.setAttribute("aria-hidden", "true"); hd.prepend(im); });
+      const im = document.createElement("img"); im.className = `sec-sis ${side}`; im.src = `assets/img/ex/${k}_${f}0.webp?v=11221818`; im.alt = ""; im.setAttribute("aria-hidden", "true"); (matchMedia("(min-width:1024px)").matches && hd.querySelector(".en") || hd).prepend(im); });  /* 12-31：パソコンは、英語の見出しのすぐ横にいつも同じすき間で置く */
     /* お知らせのいちばん上に NEW */
     const n1 = $("#news .news-item"); if (n1 && !n1.querySelector(".wow-new")) { const b = document.createElement("span"); b.className = "wow-new"; b.textContent = "NEW"; n1.append(b); }
     /* 「こんな人ほど」：画面に入ったら、チェックが1つずつ入る（自分ごとにする） */
@@ -162,7 +135,7 @@
     const el = $(".hero .hero-sns"); if (!el) return; el.classList.add("pinned"); document.body.append(el);
   }
 
-  const init = () => { opening(); pinSns(); peeks(); tryMount(); cutWatch(); numWatch(); countdown(); };
+  const init = () => { opening(); pinSns(); peeks(); cutWatch(); numWatch(); countdown(); };
   init(); setInterval(countdown, 1000);
-  addEventListener("ow:page", () => { document.querySelectorAll("body>.hero-sns.pinned").forEach(e => { if (document.body.dataset.page !== "home") e.remove(); }); pinSns(); peeks(); tryMount(); cutWatch(); numWatch(); countdown(); });
+  addEventListener("ow:page", () => { document.querySelectorAll("body>.hero-sns.pinned").forEach(e => { if (document.body.dataset.page !== "home") e.remove(); }); pinSns(); peeks(); cutWatch(); numWatch(); countdown(); });
 })();

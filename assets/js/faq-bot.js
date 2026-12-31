@@ -28,7 +28,7 @@
     {q: "コインの使い道", k: ["コイン", "こいん", "アイテム", "使い道", "ためる", "増やす"], a: "コインは、アイテムや漫画、ライフの回復などに使えるで。ログインボーナスやステージのごほうびでもらえるで。"},
     {q: "コラボイベントについて", k: ["コラボ", "イベント", "堕天使", "期間限定", "天使"], a: "今は「<b>希望の堕天使</b>」とのコラボを開催中や！全30ステージのコラボの道で、最後のボスを倒すとギャラリーが開くで。"},
     {q: "キャラクターについて", k: ["キャラ", "きねこ", "気猫", "あおい", "葵", "ももえ", "百萌", "シスターズ", "声優", "誰"], a: "うちら<b>お笑いシスターズ</b>は、気猫・葵（うち）・百萌の3人や！<a href=\"characters.html\">キャラクター紹介</a> で、アイドルやメイドの姿も見てってな。"},
-    {q: "不適切な人を通報したい", k: ["通報", "つうほう", "迷惑", "荒らし", "悪口", "不適切", "下ネタ", "嫌がらせ", "いやがらせ"], a: "殿堂と笑神グランプリは、その答えの<b>「通報」</b>を押すと通報できるで。対戦の相手は、結果の画面の<b>「通報する」</b>や。通報した人とは、対戦で組まへんようになる。不適切な投稿・いやがらせは一切許さへん。運営が<b>24時間以内</b>に確かめて、内容を消したり利用を止めたりするからな。"},
+    {q: "不適切な人を通報したい", k: ["通報", "つうほう", "迷惑", "荒らし", "悪口", "不適切", "下ネタ", "嫌がらせ", "いやがらせ"], a: "ランキングなどの一覧で、その人の<b>芸名をタップ</b>すると通報できるで。通報した人は、あんたの画面に出えへんようになる。不適切な投稿・いやがらせは一切許さへん。運営が<b>24時間以内</b>に確かめて、内容を消したり利用を止めたりするからな。"},
     {q: "芸名を変えたい", k: ["芸名", "名前", "なまえ", "ニックネーム", "変更", "かえたい"], a: "芸名はタイトル画面の入力欄から変えられるで。ただ、ランキングの確定した記録はそのときの芸名で残るし、短い期間に何回も変えられへん決まりがあるで。"},
     {q: "データを消したい・退会したい", k: ["退会", "削除", "さくじょ", "消したい", "アカウント", "個人情報"], a: "ゲームの設定の「その他」にある<b>「アカウントを消す」</b>から、いつでも自分で消せるで。消したら元にもどせへんから気いつけてな。殿堂と笑神グランプリのネタは「退会した芸人」の名前で残るから、それも消したいときや、ゲームを開けへんときは、<b>芸名</b>を添えて下のお問い合わせ先に連絡してな。くわしくは <a href=\"privacy.html\">プライバシーポリシー</a> を見てな。"},
     {q: "返金してほしい", k: ["返金", "へんきん", "払い戻", "間違えて買", "まちがえて買", "購入", "課金トラブル"], a: "アプリ内での購入の返金は、<b>Apple の手続き</b>になるで。不具合でコインが減ったときは、記録で確かめられた分だけコインで返すで（現金では返されへん）。購入に困ったことがあったら、購入日と内容を添えて、下のお問い合わせ先に連絡してな。"},
@@ -61,7 +61,7 @@
 .fb-open:hover{transform:translate(-1px,-2px)}
 .fb-open img{width:38px;height:38px;border-radius:50%;border:2px solid var(--ink);background:#dbe9ff}
 .fb-open small{display:block;font-size:10px;color:var(--shu);line-height:1}
-.fb{position:fixed;left:14px;bottom:14px;z-index:90;width:min(380px,calc(100vw - 28px));height:min(928px,calc(100svh - 40px));display:flex;flex-direction:column;background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:7px 7px 0 var(--ink);overflow:hidden;transform-origin:left bottom;transform:scale(.6);opacity:0;pointer-events:none;transition:transform .3s var(--ease),opacity .25s}
+.fb{position:fixed;left:14px;bottom:14px;z-index:90;width:min(380px,calc(100vw / var(--z,1) - 28px));height:min(928px,calc(100svh / var(--z,1) - 40px));display:flex;flex-direction:column;background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:7px 7px 0 var(--ink);overflow:hidden;transform-origin:left bottom;transform:scale(.6);opacity:0;pointer-events:none;transition:transform .3s var(--ease),opacity .25s}
 .fb.open{transform:none;opacity:1;pointer-events:auto}
 .fb-hd{display:flex;align-items:center;gap:10px;padding:10px 12px;background:linear-gradient(135deg,#2f7fe0,#16b3c8);color:#fff;border-bottom:3px solid var(--ink)}
 .fb-hd img{width:42px;height:42px;border-radius:50%;border:2px solid #fff;background:#dbe9ff}
