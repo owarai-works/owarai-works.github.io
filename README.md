@@ -136,4 +136,5 @@ GitHub Pages でそのまま公開できる、ふつうの HTML のホームペ�
 ## 格闘のとどめ・ドキドキ演出の動画（01-01・ゲーム版2988）
 - トップとゲーム紹介の `#waza`・`#doki`。動きは `assets/js/waza.js`、動画は `assets/vid/fin_<キャラ>.mp4`・`doki_pt.mp4`・`doki_hall.mp4`、顔とはじめの絵は `assets/img/dot/`（顔はゲームの img/dotfx から切り出し）。
 - 撮り方：ゲームを `python3 -m http.server 8123` で開き、とどめ＝docs/mock/dotfx_1778/shiken/lv.js で CPU 戦を始め、Playwright の clock を止めて 40ms ずつ進めて撮る（自分の体力25％・相手40・72点の答え）。ドキドキ＝`dkFx(...)` の `frame(時刻)` を1枚ずつ撮る。8人のうち気猫と葵のほかは、名前の行をかくして撮った（相手の名前が合わないため）。
+- `#battle`＝試合の流れ（`battle.mp4`。気猫 対 葵のCPU戦。ボタンの `data-at` は場面の始まる秒数）。`s1_`〜`s3_<キャラ>.mp4`＝必殺技3種×8人、`dk/<名前>.mp4`＝ドキドキ20種を1つずつ（名前はゲームの DKF のキー。`heart` だけ `fxDokiH`）。技の短い説明は `waza.js` の `T`。
 - とどめの演出は、いまは CPU との格闘だけ。人との対戦にも入ったら、`#waza` の「※この演出は…」を消す。

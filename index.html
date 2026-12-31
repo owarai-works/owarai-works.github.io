@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache">
-<script src="assets/js/prep.js?v=12312329"></script>
+<script src="assets/js/prep.js?v=12312342"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ボケて！ツッコんで！お笑い道場なんでやねん！【公式】｜AIが採点する大喜利ゲーム</title>
 <meta name="description" content="「お笑い道場 なんでやねん」公式サイト。お題にボケて、ツッコんで、AIが100点満点で即採点する大喜利ゲームです。12種類・5,200問以上のお題、1問30秒のお題合戦、格闘モード、全国ランキング。基本無料、iPhoneアプリ配信準備中。">
@@ -31,11 +31,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@500;700&family=M+PLUS+Rounded+1c:wght@500;700;800;900&family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=12312329">
-<link rel="stylesheet" href="assets/css/home.css?v=12312329">
+<link rel="stylesheet" href="assets/css/site.css?v=12312342">
+<link rel="stylesheet" href="assets/css/home.css?v=12312342">
 <link rel="preload" as="image" href="assets/img/hero.webp?v=11221457" imagesrcset="assets/img/hero_m.webp?v=11221457 2200w, assets/img/hero_l.webp 3000w, assets/img/hero.webp?v=11221457 4356w" imagesizes="100vw" media="(min-width:761px)">
-<link rel="stylesheet" href="assets/css/pop.css?v=12312329">
-<link rel="stylesheet" href="assets/css/type.css?v=12312329">
+<link rel="stylesheet" href="assets/css/pop.css?v=12312342">
+<link rel="stylesheet" href="assets/css/type.css?v=12312342">
 <!-- Google アナリティクス（アクセス解析） -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-VZ29R3E1TW"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-VZ29R3E1TW");</script>
@@ -178,24 +178,37 @@
     </div>
   </section>
 
+  <!-- 01-01 ユーザー「格闘のバトル演出の実際の動く映像や、ドキドキ演出の動く映像も、ホームページで紹介したい」 -->
+  <section class="sec flowsec bg-p" id="battle">
+    <div class="wrap">
+      <header class="sec-hd center rv"><span class="en" aria-hidden="true">BATTLE</span><h2>動く！格闘バトル</h2><p>お題にボケると、キャラが大あばれ！<br class="pc-br">入力からKOまで、本物のゲーム画面でどうぞ。</p></header>
+      <div class="fl rv">
+        <div class="fl-ph"><video class="fl-v" data-autov src="assets/vid/battle.mp4" poster="assets/img/dot/p_battle.webp" muted playsinline loop preload="none" width="390" height="760" aria-label="格闘モードの試合の映像（本物のゲーム画面）"></video></div>
+        <ol class="fl-st"><li><button type="button" data-at="0" class=on><i aria-hidden="true">1</i><b>ひと言で攻撃！</b><small>面白いほど大ダメージ</small></button></li><li><button type="button" data-at="3.45"><i aria-hidden="true">2</i><b>ガード！</b><small>相手の攻撃をふせぐ</small></button></li><li><button type="button" data-at="5.65"><i aria-hidden="true">3</i><b>大技が炸裂！</b><small>50以上のダメージは特別な演出</small></button></li><li><button type="button" data-at="10.25"><i aria-hidden="true">4</i><b>必殺技！</b><small>ゲージをためて発動</small></button></li><li><button type="button" data-at="13.15"><i aria-hidden="true">5</i><b>とどめ！KO!!</b><small>相手は空のかなたへ</small></button></li></ol>
+      </div>
+      <p class="wz-note rv">押すと、その場面から見られます。<small>※大技・とどめの演出は、CPUとの対戦で出ます</small></p>
+    </div>
+  </section>
+
   <!-- 01-01 ユーザー「格闘にキャラの攻撃エフェクトや、ドキドキ演出とかも追加したので、ページに使って」。動画はゲーム（版2988）の本物の画面から（作り方は README） -->
   <section class="sec wazasec bg-b" id="waza">
     <div class="wrap">
-      <header class="sec-hd center rv"><span class="en" aria-hidden="true">FINISH!!</span><h2>8人8様！とどめの必殺演出</h2><p>あなたのひと言が、そのままド派手な技になる！<br class="pc-br">格闘モードのとどめは、キャラごとにぜんぶちがう。</p></header>
+      <header class="sec-hd center rv"><span class="en" aria-hidden="true">FINISH!!</span><h2>8人8様！とどめと必殺技</h2><p>技もとどめも、キャラごとにぜんぶちがう。<br class="pc-br">見たい技とキャラを選んで、動く演出を見てみよう！</p></header>
+      <div class="wz-tabs rv" role="group" aria-label="見る技を選ぶ"><button type="button" class="on" data-m="fin" aria-pressed="true">とどめ</button><button type="button" data-m="s1" aria-pressed="false">爆笑の一撃</button><button type="button" data-m="s2" aria-pressed="false">お題チェンジ</button><button type="button" data-m="s3" aria-pressed="false">お茶でひと息</button></div>
       <div class="wz rv">
-        <div class="wz-tv"><video class="wz-v" data-autov src="assets/vid/fin_kineko.mp4" poster="assets/img/dot/p_kineko.webp" muted playsinline preload="none" width="640" height="480" aria-label="格闘モードのとどめの演出（本物のゲーム画面）"></video><p class="wz-cap" aria-live="polite"><b>日向気猫</b><span>超巨大スピーカーで熱唱！</span></p></div>
+        <div class="wz-tv"><video class="wz-v" data-autov src="assets/vid/fin_kineko.mp4" poster="assets/img/dot/p_kineko.webp" muted playsinline preload="none" width="640" height="480" aria-label="格闘モードの技の演出（本物のゲーム画面）"></video><p class="wz-cap" aria-live="polite"><b>日向気猫</b><span>超巨大スピーカーで熱唱！</span></p></div>
         <div class="wz-list" role="group" aria-label="とどめの演出を見るキャラクターを選ぶ"><button type="button" class="wz-b on" data-waza="kineko" data-t="超巨大スピーカーで熱唱！" style="--wc:#e8a400" aria-pressed="true"><img src="assets/img/dot/kineko.webp" alt="" loading="lazy" width="140" height="140"><b>日向気猫</b></button><button type="button" class="wz-b" data-waza="aoi" data-t="水の龍が、のみこむ！" style="--wc:#2f7fe0" aria-pressed="false"><img src="assets/img/dot/aoi.webp" alt="" loading="lazy" width="140" height="140"><b>水野葵</b></button><button type="button" class="wz-b" data-waza="momoe" data-t="満開の桜が、咲きほこる！" style="--wc:#e8558f" aria-pressed="false"><img src="assets/img/dot/momoe.webp" alt="" loading="lazy" width="140" height="140"><b>桜川百萌</b></button><button type="button" class="wz-b" data-waza="kuroda" data-t="びっくり箱からパンチ！" style="--wc:#3a3f66" aria-pressed="false"><img src="assets/img/dot/kuroda.webp" alt="" loading="lazy" width="140" height="140"><b>黒田</b></button><button type="button" class="wz-b" data-waza="shion" data-t="フランスパン・ロケット！" style="--wc:#8e3fd6" aria-pressed="false"><img src="assets/img/dot/shion.webp" alt="" loading="lazy" width="140" height="140"><b>紫音</b></button><button type="button" class="wz-b" data-waza="hori" data-t="巨大な金の招き猫が降る！" style="--wc:#d98a00" aria-pressed="false"><img src="assets/img/dot/hori.webp" alt="" loading="lazy" width="140" height="140"><b>堀口社長</b></button><button type="button" class="wz-b" data-waza="nozomu" data-t="特大メガネのビーム！" style="--wc:#16a3b8" aria-pressed="false"><img src="assets/img/dot/nozomu.webp" alt="" loading="lazy" width="140" height="140"><b>天使望</b></button><button type="button" class="wz-b" data-waza="nozomi" data-t="燃える巨大バット！" style="--wc:#d4231c" aria-pressed="false"><img src="assets/img/dot/nozomi.webp" alt="" loading="lazy" width="140" height="140"><b>天使希</b></button></div>
       </div>
-      <p class="wz-note rv">キャラを押すと、とどめの演出が見られます。<small>※この演出は、CPUとの対戦で出ます</small></p>
+      <p class="wz-note rv">全32種類の動く演出。<small>※この演出は、CPUとの対戦で出ます</small></p>
     </div>
   </section>
   <section class="sec dokisec" id="doki">
     <div class="wrap">
       <header class="sec-hd center rv"><span class="en" aria-hidden="true">DOKI DOKI</span><h2>心臓バクバク！ドキドキ演出20種類</h2><p>点数が出るまでの数秒が、いちばんアツい。<br class="pc-br">金の龍、火山、ブラックホール…何が来るかは、お楽しみ！</p></header>
       <div class="dk rv">
-        <figure class="dk-ph"><video data-autov data-loop src="assets/vid/doki_pt.mp4" poster="assets/img/dot/p_doki_pt.webp" muted playsinline loop preload="none" width="390" height="844" aria-label="お題合戦のドキドキ演出（本物のゲーム画面）"></video><figcaption>お題合戦<b>10種類</b></figcaption></figure>
-        <ul class="dk-pts"><li><b>お題合戦</b><span>2人の点の差が<em>5点以内</em>の大接戦で発動！<wbr>どっちが勝った…？</span></li><li><b>殿堂入りチャレンジ</b><span>殿堂まであと少しの点数で発動することも！<wbr>80点で「みんなの殿堂」入り！</span></li><li><b>毎回ちがう！</b><span>炎と氷、天使と悪魔、金の扉…。<wbr>全20種類、見つくせるか？</span></li></ul>
-        <figure class="dk-ph"><video data-autov data-loop src="assets/vid/doki_hall.mp4" poster="assets/img/dot/p_doki_hall.webp" muted playsinline loop preload="none" width="390" height="844" aria-label="殿堂入りのドキドキ演出（本物のゲーム画面）"></video><figcaption>殿堂入り<b>10種類</b></figcaption></figure>
+        <figure class="dk-ph dkpt"><video data-autov data-loop src="assets/vid/doki_pt.mp4" poster="assets/img/dot/p_doki_pt.webp" muted playsinline loop preload="none" width="390" height="844" aria-label="お題合戦のドキドキ演出（本物のゲーム画面）"></video><figcaption>お題合戦<b>10種類</b></figcaption></figure>
+        <div class="dk-pts"><div class="dk-g dkpt"><h3>お題合戦</h3><p>2人の点の差が<em>5点以内</em>の大接戦で発動！<wbr>どっちが勝った…？</p><div class="dk-chips" role="group" aria-label="お題合戦のドキドキ演出を選ぶ"><button type="button" class="on" data-dk="" aria-pressed="true">まとめて</button><button type="button" data-dk="b_tug" aria-pressed="false">天使と悪魔</button><button type="button" data-dk="b_slash" aria-pressed="false">一刀両断</button><button type="button" data-dk="b_fall" aria-pressed="false">天国と地獄</button><button type="button" data-dk="b_gun" aria-pressed="false">6発の銃声</button><button type="button" data-dk="b_fist" aria-pressed="false">鉄拳ラッシュ</button><button type="button" data-dk="b_fireice" aria-pressed="false">炎と氷</button><button type="button" data-dk="b_wave" aria-pressed="false">音の波</button><button type="button" data-dk="star5" aria-pressed="false">魔法の星</button><button type="button" data-dk="b_pop" aria-pressed="false">ポップスター</button><button type="button" data-dk="b_space" aria-pressed="false">ブラックホール</button></div></div><div class="dk-g dkhl"><h3>殿堂入りチャレンジ</h3><p>殿堂まであと少しの点数で<wbr>発動することも！<wbr>80点で「みんなの殿堂」入り！</p><div class="dk-chips" role="group" aria-label="殿堂入りチャレンジのドキドキ演出を選ぶ"><button type="button" class="on" data-dk="" aria-pressed="true">まとめて</button><button type="button" data-dk="heart" aria-pressed="false">心臓の鼓動</button><button type="button" data-dk="h_door" aria-pressed="false">黄金の扉</button><button type="button" data-dk="h_taiko" aria-pressed="false">雷神の太鼓</button><button type="button" data-dk="h_dragon" aria-pressed="false">黄金の龍</button><button type="button" data-dk="h_volcano" aria-pressed="false">大噴火</button><button type="button" data-dk="h_clock" aria-pressed="false">時計じかけ</button><button type="button" data-dk="h_dia" aria-pressed="false">ダイヤモンド</button><button type="button" data-dk="h_rocket" aria-pressed="false">ロケット発射</button><button type="button" data-dk="h_crowd" aria-pressed="false">満員の劇場</button><button type="button" data-dk="h_sakura" aria-pressed="false">月夜の桜</button></div></div></div>
+        <figure class="dk-ph dkhl"><video data-autov data-loop src="assets/vid/doki_hall.mp4" poster="assets/img/dot/p_doki_hall.webp" muted playsinline loop preload="none" width="390" height="844" aria-label="殿堂入りのドキドキ演出（本物のゲーム画面）"></video><figcaption>殿堂入り<b>10種類</b></figcaption></figure>
       </div>
     </div>
   </section>
@@ -294,17 +307,17 @@
   </section>
 </main>
 
-<script src="assets/js/news-data.js?v=12312329"></script>
-<script src="assets/js/site.js?v=12312329"></script>
-<script src="assets/js/sfx.js?v=12312329" defer></script>
-<script src="assets/js/fun2.js?v=12312329" defer></script>
-<script src="assets/js/roam.js?v=12312329" defer></script>
-<script src="assets/js/comic.js?v=12312329" defer></script>
-<script src="assets/js/waza.js?v=12312329" defer></script>
-<script src="assets/js/wow.js?v=12312329" defer></script>
-<script src="assets/js/catch.js?v=12312329" defer></script>
-<script src="assets/js/fun.js?v=12312329" defer></script>
-<script src="assets/js/faq-bot.js?v=12312329" defer></script>
-<script src="assets/js/ranking.js?v=12312329" defer></script>
+<script src="assets/js/news-data.js?v=12312342"></script>
+<script src="assets/js/site.js?v=12312342"></script>
+<script src="assets/js/sfx.js?v=12312342" defer></script>
+<script src="assets/js/fun2.js?v=12312342" defer></script>
+<script src="assets/js/roam.js?v=12312342" defer></script>
+<script src="assets/js/comic.js?v=12312342" defer></script>
+<script src="assets/js/waza.js?v=12312342" defer></script>
+<script src="assets/js/wow.js?v=12312342" defer></script>
+<script src="assets/js/catch.js?v=12312342" defer></script>
+<script src="assets/js/fun.js?v=12312342" defer></script>
+<script src="assets/js/faq-bot.js?v=12312342" defer></script>
+<script src="assets/js/ranking.js?v=12312342" defer></script>
 </body>
 </html>
