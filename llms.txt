@@ -4,21 +4,21 @@
 
 - 略称：お笑い道場
 - お題：ボケ・ツッコミ・大喜利・あるある・突撃インタビュー・あだ名つけ・一発ギャグ・しばりボケ・漫画セリフ・穴埋めなど12種類、5,200問以上（リリース時）
-- 対戦：お題合戦（同じお題に1問30秒で答え、AIの点数が高い方が1本。3本先取）、格闘モード、ランクマッチ、友達との対戦
-- ほか：お笑いへの道、格闘王への道、ミニゲーム16種類、フルボイス漫画 全30話、全国ランキング、みんなの殿堂
+- 対戦：お題合戦（同じお題に1問30秒で答え、AIの点数が高い方が1本。ランクマッチは3本先取）、格闘（ウケた一言で相手の体力をけずる）、格闘王への道、1先の鬼、カスタムマッチ、友達との対戦
+- ほか：お笑いへの道、段位認定、笑神グランプリ、ミニゲーム16種類、フルボイス漫画 全30話、全国ランキング、みんなの殿堂
 - キャラクター：日向気猫、水野葵、桜川百萌（お笑いシスターズ）
 - 写真投稿サービス「bokete（ボケて）」とは別のもので、関係はありません
 
 ## おもなページ
-- [ボケて！ツッコんで！お笑い道場なんでやねん！【公式】](https://owarai-works.github.io/)：「お笑い道場 なんでやねん」公式サイト。お題にボケて、ツッコんで、AIが100点満点で即採点する大喜利ゲームです。12種類・5,200問以上のお題、1問30秒のお題合戦、格闘モード
+- [ボケて！ツッコんで！お笑い道場なんでやねん！【公式】](https://owarai-works.github.io/)：「お笑い道場 なんでやねん」公式サイト。お題にボケて、ツッコんで、AIが100点満点で即採点する大喜利ゲームです。12種類・5,200問以上のお題、1問30秒のお題合戦、格闘バトル
 - [キャラクター](https://owarai-works.github.io/characters.html)：日向気猫・水野葵・桜川百萌の「お笑いシスターズ」を紹介。晴れ着・アイドル・メイドのイラストやボイスも楽しめます。
 - [ゲーム紹介](https://owarai-works.github.io/game.html)：お題合戦（ランクマッチ・友達対戦・カスタムマッチ）、AIが採点する大喜利・ボケ・ツッコミなど12種類のお題、週間・月間・永世の全国ランキング、1先の鬼・格闘王への道・お笑いへの道モ
 - [画像でボケて！写真で一言のお題集とボケ方のコツ【回答例つき】](https://owarai-works.github.io/boke.html)：画像を見て、ひとことでボケてみよう。オリジナルイラストの「写真で一言」お題を18問、ボケの回答例つきで紹介。ボケとは何か、面白いボケ方のコツ5つもわかります。
 - [大喜利のお題集 全261問](https://owarai-works.github.io/odai.html)：すぐに使える大喜利のお題を261問まとめました。「こんな○○は嫌だ」、昔話、学校・行事、一言、理由、未来・宇宙、動物、あるある、穴埋めまで種類別。飲み会・学級レク・オンラインの集ま
 - [大喜利とは？意味・やり方・面白い答えを出すコツ7つ【例つき】](https://owarai-works.github.io/ogiri.html)：大喜利（おおぎり）とは、出されたお題にひとことで面白く答える遊びです。意味と由来、やり方、お題の種類、面白い答えを出すコツ7つ、回答例、1人での練習方法まで、はじめての人にもわかる
 - [ツッコミとは？種類・コツ・例文](https://owarai-works.github.io/tsukkomi.html)：ツッコミとは、ボケのおかしな所を指摘して笑いを完成させる役割です。ツッコミの種類8つと例文、上手になるコツ、「なんでやねん」の意味と使い方を、イラストの例つきでわかりやすく説明しま
-- [全国ランキング](https://owarai-works.github.io/banzuke.html)：お題合戦ランクマッチのレート、1先の鬼の連勝、笑神グランプリの結果。週間・月間・永世のランキングを毎日19時ごろ更新。全国のライバルと笑いの腕くらべ！
-- [みんなの殿堂](https://owarai-works.github.io/hall.html)：AIが80点以上をつけた名回答だけが入れる「みんなの殿堂」。大喜利・ボケ・ツッコミ・一発ギャグなど、週間・月間・永世のベスト30を毎日19時ごろ更新。
+- [全国ランキング](https://owarai-works.github.io/banzuke.html)：お題合戦ランクマッチのレート、1先の鬼の連勝、笑神グランプリの結果。全国のランキングを毎週日曜の19時ごろ更新。全国のライバルと笑いの腕くらべ！
+- [みんなの殿堂](https://owarai-works.github.io/hall.html)：AIが80点以上をつけた名回答だけが入れる「みんなの殿堂」。大喜利・ボケ・ツッコミ・一発ギャグなど、週間・月間・永世のベスト30を毎週日曜の19時ごろ更新。
 - [お知らせ](https://owarai-works.github.io/news.html)：お笑いゲーム「お笑い道場なんでやねん」の最新情報。アップデート・イベント・コラボ・iPhoneアプリ配信のお知らせ。
 - [プライバシーポリシー](https://owarai-works.github.io/privacy.html)：お笑い道場なんでやねんのプライバシーポリシー。集める情報と使い道、広告・トラッキング、データの削除方法について。
 - [サポート（よくある質問・お問い合わせ）](https://owarai-works.github.io/support.html)：お笑い道場 なんでやねん のサポートページ。機種変更・引き継ぎ、ガチャの確率、回答回数、動画のごほうび、購入の復元・返金、アカウントの削除など、よくある質問をさがせます。
@@ -58,12 +58,13 @@
 - [コラボ「希望の堕天使」の遊び方](https://owarai-works.github.io/help-collab.html)
 - [笑神グランプリとは？](https://owarai-works.github.io/help-gp.html)
 - [チャレンジ・エンドレスのクリア特典](https://owarai-works.github.io/help-ev-reward.html)
-- [格闘モードの遊び方](https://owarai-works.github.io/help-battle-modes.html)
+- [バトルモードの遊び方](https://owarai-works.github.io/help-battle-modes.html)
 - [お題合戦（ポイント先取）のルール](https://owarai-works.github.io/help-pt-battle.html)
 - [ランクマッチで相手が見つからない](https://owarai-works.github.io/help-match.html)
 - [対戦中に通信が切れた・アプリを閉じた](https://owarai-works.github.io/help-disconnect.html)
 - [友達と対戦したい](https://owarai-works.github.io/help-friend.html)
 - [1先の鬼のルール](https://owarai-works.github.io/help-oni.html)
+- [レートのしくみと級（S〜D）](https://owarai-works.github.io/help-rate.html)
 - [番付（ランキング）に記録がのらない](https://owarai-works.github.io/help-rank.html)
 - [シスターズガチャの回し方](https://owarai-works.github.io/help-gacha-how.html)
 - [ガチャの確率と当たり](https://owarai-works.github.io/help-gacha-odds.html)
@@ -74,7 +75,7 @@
 - [「あなたのID」はどこで見られますか？](https://owarai-works.github.io/help-myid.html)
 - [アカウントを消したい（退会）](https://owarai-works.github.io/help-delete.html)
 - [不適切な人・答えを通報したい](https://owarai-works.github.io/help-report.html)
-- [ミュート・ブロックを解除したい](https://owarai-works.github.io/help-mute.html)
+- [ミュート・ブロックをしたい・解除したい](https://owarai-works.github.io/help-mute.html)
 - [禁止していること](https://owarai-works.github.io/help-rules.html)
 - [集めている情報について](https://owarai-works.github.io/help-privacy-q.html)
 - [成績だけリセットしたい](https://owarai-works.github.io/help-reset.html)

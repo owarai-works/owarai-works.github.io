@@ -1,15 +1,20 @@
 # お笑い道場 なんでやねん 公式ホームページ
 
+## いちばん大事な決まり（2027-01-01）
+- **公開リポジトリにコピーする前に、必ず公開リポジトリの `git log` を見る。** ほかのチャットが、公開リポジトリを先に直していることがある（プライバシーポリシー・利用規約・通報の説明など）。知らないコミットがあったら、先に中身を `homepage/` に取りこんでからコピーする（12-27 と 12-31 のコピーで、12-21・12-30 の直しを消してしまった。01-01 に元にもどした）。
+- **ゲームの数字が変わったら、ここを直す**（全部、版2990 と見くらべた）：`assets/js/help-data.js`（質問ページ64こ。直した記事は `u:` の日付も）・`assets/js/faq-bot.js`・`game.html`・`index.html`・`banzuke.html`・`hall.html`・`assets/js/ranking.js`・`tools/build_ranking.py`・`tools/build_seo.js`（llms.txt）。
+  - とくに変わりやすい物：回答回数（ふつう100・CMカット150／180／200・動画＋5）、コインの値段、ライフ全回復500、修行＋30、芸名3週間、チャレンジの特典（合計400・500・600点）、笑神GPの決まり、レート（0から・永世だけ・級S〜D）、ええやんは5段階（10点満点の採点はなくなった）、バトルモード6つ（「CPU戦」というモードはもうない）。
+
 GitHub Pages でそのまま公開できる、ふつうの HTML のホームページです（作るための道具はいりません）。
 
 ## 引き継ぎ（2026-11-22 時点・ゲーム版2145の内容に更新ずみ）
 - **公開先**：https://owarai-works.github.io/ （公開リポジトリ `owarai-works/owarai-works.github.io` の main。GitHub Pages）。
 - **元のファイル**：ゲームのリポジトリ `owarai-works/owarai-dojo` のブランチ `claude/determined-ride-5ngwy8` の `homepage/`。直したら homepage/ にコミット → 公開リポジトリに `cp -r homepage/. ../owarai-works.github.io/` して push（両方に入れる）。
-  - 公開リポジトリだけにあるもの：`assets/data/ranking.json`（毎日19時の自動更新が書く。homepage/ には置かない）。
+  - 公開リポジトリだけにあるもの：`assets/data/ranking.json`（毎週日曜19時の自動更新が書く。homepage/ には置かない）。
 - **今は「準備中」**：`assets/js/prep.js` の `PREP = true`。全ページ「ただいま準備中！」の幕・検索に出さない（noindex）。運営が中身を見る：`?preview=nandeyanen`（そのタブのあいだだけ）。**公開するとき**は「準備中の幕（公開前）」の手順。
 - **毎回の決まり（ユーザーの希望）**：返事は日本語・初心者向け。更新したら返事の最後に毎回ホームページのリンク。幅390px・320px・パソコンで確かめる（Playwright＋`python3 -m http.server`）。直したら HTML の `?v=` を新しくする（古いファイルが残らないように）：`for f in *.html; do sed -i -E "s#(assets/(js|css)/[a-z0-9-]+\.(js|css))\?v=[0-9]+\"#\1?v=$(date +%m%d%H%M)\"#g" $f; done`
 - **デザインの決まり**：明るい爆笑お笑い（クリーム・黄・朱・太い黒ふち）。文字は重ねない・影やふち取りで読みにくくしない（読ませる文は Noto Sans JP）。芸名は出さない。殿堂はイラストのあるお題だけ。運営者名は「ライトルーム お笑い運営部」。黒田・紫音はキャラ紹介に出さない。
-- **スケジュールのタスク**：「お笑い道場 ランキング・殿堂の更新」（trig_01RQjzWrXThVZFmS3oGexnFB、毎日19時 日本時間）。ゲームのデータベースを読むだけ → `tools/build_ranking.py` → ranking.json を push。
+- **スケジュールのタスク**：「お笑い道場 ランキング・殿堂の更新」（trig_01RQjzWrXThVZFmS3oGexnFB、毎週日曜19時 日本時間）。ゲームのデータベースを読むだけ → `tools/build_ranking.py` → ranking.json を push。
   - 11-03〜11-21 は「push が 403」で失敗していた（タスクのセッションにこのリポジトリが入っていなかった）。11-22 にタスクの手順のはじめで `add_repo`（push）を呼ぶように直した。次の実行で push できたか、公開リポジトリのコミット「ランキング・殿堂を更新」で確かめる。
 - **アクセス解析**：Google アナリティクス `G-VZ29R3E1TW`（全ページの head）。Search Console は登録済み（アナリティクスのタグで確認）。公開したらサイトマップ `sitemap.xml` を送る。
 
@@ -26,6 +31,7 @@ GitHub Pages でそのまま公開できる、ふつうの HTML のホームペ�
 - **X と YouTube**（11-22）：`site.js` の `SITE.sns`。トップの絵の中（data-sns）と、全ページのフッターにアイコン。
 - **やりたくなる仕かけ（11-22・assets/js/wow.js）**：開演の演出（毎回・約2.9秒・タップで飛ばせる）／お試しで1問（#try・見本の点数）／シスターズのカットイン（話題ごと・BGM ON なら声）／週間ランキングのリセットまでの残り時間（data-reset）／数字のカウントアップ。
 - **TOP（index.html）には PLAY・キャラクター・ムービーの欄を置かない**（11-22 ユーザー。PLAY とキャラクターは専用ページ、ムービーはトップの絵の「ムービーを見る」ボタンだけ）。
+- 01-01：数字が変わった画面写真9枚（ss_menu・ss_home_ios・gs_road_full・ss_dan・ss_board・gs_rank・ss_board_pt・pt_rank・ss_djroad）を版2990で撮り直した。殿堂のお題の絵 `assets/img/odai/` も1,400枚（ゲームの絵のお題ぜんぶ）に作り直した（前は600枚で、あだ名の200枚は古い絵だった）。
 - 画面写真はゲーム版2715（12-19）で撮り直した（od_*・gs_*・pt_*・ss_*・fight_rank・mg/*。2倍の大きさ・縦横の比は前と同じ。ss_home_ios は 12月に撮った物のまま）。撮り方：ゲームの tools/appstore/explore_lib.js（見本のデータ）で 390×844 を開いて撮る。カスタムマッチの部屋は roomNS を何もしない物に置きかえると開ける。
 
 ### まだのこと・決めてもらうこと
@@ -41,7 +47,7 @@ GitHub Pages でそのまま公開できる、ふつうの HTML のホームペ�
 | news.html / article.html | お知らせの一覧 / 1つずつの記事（`article.html?id=記事のid`） |
 | game.html | ゲーム紹介（お題合戦・遊び方・お題・難しさとモード・ランキング・対戦・格闘王への道・段位認定・お笑いへの道・ミニゲーム・漫画など） |
 | characters.html | キャラクター紹介（気猫・葵・百萌。絵は晴れ着・アイドル・メイド、ボイス、つつくと反応） |
-| banzuke.html | ランキング（お題合戦レート・1先の鬼・笑神グランプリ。週間・月間・永世の上位50。記録がないあいだは見本） |
+| banzuke.html | ランキング（お題合戦レート＝永世だけ・1先の鬼＝週間・月間・永世・笑神グランプリ。上位50。記録がないあいだは見本） |
 | hall.html | みんなの殿堂（イラストのお題だけ・30件。記録がないあいだは見本） |
 | support.html | サポートの入口（検索・よく見られている質問・分類のカード・葵の質問ボット・お問い合わせ。App Store の「サポートURL」） |
 | help.html・help-*.html | サポートの質問ページ。`help-<質問>.html`（63）・`help-c-<分類>.html`（11）・`help.html`（検索の結果）。中身は `assets/js/help-data.js`（数字はゲームと同じにする）。**直したら `node tools/build_help.js` で作り直す**（中身を前もって HTML に書きこむ。iPhone で中身が出なかったため・12-20）。動きは `assets/js/help.js`・見た目は `assets/css/help.css` |
@@ -89,15 +95,15 @@ GitHub Pages でそのまま公開できる、ふつうの HTML のホームペ�
 - 準備中は全ページ `<meta name="robots" content="noindex,nofollow">`（検索に出さない）。
 - **公開するとき**：`bash tools/bump.sh --open`（PREP を false にして、全ページの robots・sitemap.xml を決まりどおりに書きかえる）→ コミットして公開。準備中に戻すときは `--close`。
 
-## ランキング・殿堂（ゲームと連動・毎日自動更新）
+## ランキング・殿堂（ゲームと連動・毎週日曜に自動更新）
 - 表示：トップの「ゲームと連動！ランキングと殿堂」（レート TOP5＋殿堂3件）と、専用ページ `banzuke.html`（レート／1先の鬼／笑神グランプリのタブ・週間／月間／永世・上位50）、`hall.html`（みんなの殿堂・30件）。全部 `assets/js/ranking.js` が `assets/data/ranking.json` を読む。芸名は出さない（ユーザーの希望）。
-- `assets/data/ranking.json` は **公開リポジトリ owarai-works.github.io にだけ**ある（毎日の自動更新が書く）。homepage/ からコピーするときに上書きしないよう、homepage/ には置かない。
+- `assets/data/ranking.json` は **公開リポジトリ owarai-works.github.io にだけ**ある（毎週の自動更新が書く）。homepage/ からコピーするときに上書きしないよう、homepage/ には置かない。
 - 作り方：ゲームのデータベース（公開先 https://claude.ai/artifact/W4qyooRmevxFq3XxpyfxM3 ）を ArtifactData で**読むだけ**して out_dir に保存 → `python3 -I tools/build_ranking.py <dump> assets/data/ranking.json`。
   - 読むもの：rank（limit 1000）・gpres・boards（limit 1000）・hall（score の降順に300件）・news/ban・news/bdhide・news/gp。
-  - 数え方はゲームの `bpRows` と同じ：レートは 週間＝今週（月曜0時から）上がった分・月間＝今月いちばん高いレート・永世＝いまのレート。1先の鬼は その期間の最高連勝（鬼の称号つき）。笑神GPは、いちばん新しい終わった回の TOP10。利用停止の人・かくした記録（bdhide）・通報3件以上は出さない。
+  - 数え方はゲームの `bpRows` と同じ：レートは 永世＝いまのレートだけ（`rkratep`。0から始まる。前の `rkrate`＝1500から は使わない）。1先の鬼は その期間の最高連勝（鬼の称号つき）。笑神GPは、いちばん新しい終わった回の TOP10。利用停止の人・かくした記録（bdhide）・通報3件以上は出さない。
 - 本物の記録がないあいだは、`ranking.js` の中の見本（「見本」と表示）を出す。本物が入ると自動で入れかわる。
 - 殿堂は**イラストのあるお題だけ**（ユーザーの希望。build_ranking.py で絵のない行は外す）。
-- 殿堂のお題の絵：ゲームのお題の絵600枚を `assets/img/odai/`（480px・webp）に入れた。`tools/odai_pics.json` がお題のid（sid）→ファイル名。`build_ranking.py` が殿堂の行に `pic` を付ける。ゲームに絵のお題を足したら、ここにも足す。
+- 殿堂のお題の絵：ゲームのお題の絵1,400枚を `assets/img/odai/`（480px・webp）に入れた。`tools/odai_pics.json` がお題のid（sid）→ファイル名。`build_ranking.py` が殿堂の行に `pic` を付ける。ゲームに絵のお題を足したら、ここにも足す。
 
 ## あそぶ（PLAY のページ）
 - 11-22 ユーザー「PLAY のページを消して」で消した（play.html・assets/js/play.js・assets/data/daily.json）。前の中身は owarai-dojo の git の履歴にある。
@@ -137,4 +143,4 @@ GitHub Pages でそのまま公開できる、ふつうの HTML のホームペ�
 - トップとゲーム紹介の `#waza`・`#doki`。動きは `assets/js/waza.js`、動画は `assets/vid/fin_<キャラ>.mp4`・`doki_pt.mp4`・`doki_hall.mp4`、顔とはじめの絵は `assets/img/dot/`（顔はゲームの img/dotfx から切り出し）。
 - 撮り方：ゲームを `python3 -m http.server 8123` で開き、とどめ＝docs/mock/dotfx_1778/shiken/lv.js で CPU 戦を始め、Playwright の clock を止めて 40ms ずつ進めて撮る（自分の体力25％・相手40・72点の答え）。ドキドキ＝`dkFx(...)` の `frame(時刻)` を1枚ずつ撮る。8人のうち気猫と葵のほかは、名前の行をかくして撮った（相手の名前が合わないため）。
 - `#battle`＝試合の流れ（`battle.mp4`。気猫 対 葵のCPU戦。ボタンの `data-at` は場面の始まる秒数）。`s1_`〜`s3_<キャラ>.mp4`＝必殺技3種×8人、`dk/<名前>.mp4`＝ドキドキ20種を1つずつ（名前はゲームの DKF のキー。`heart` だけ `fxDokiH`）。技の短い説明は `waza.js` の `T`。
-- とどめの演出は、いまは CPU との格闘だけ。人との対戦にも入ったら、`#waza` の「※この演出は…」を消す。
+- とどめ・大技・必殺技の演出は、版2989 から人との格闘とリプレイにも出る（「CPUとの対戦で出ます」の注意書きは 01-01 に消した）。

@@ -270,7 +270,7 @@ html body main .hp :is(.hp-cat-hd,.hp-side,.hp-chip,.hp-art-hd,.hp-rel h2 small)
   .hp-body{padding-top:var(--s4);line-height:1.9}
   .hp-tbl{font-size:14px}
   .hp-tbl th,.hp-tbl td{padding:var(--s2) 10px}
-  .hp-tbl th{white-space:normal}
+  .hp-tbl th{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
   .hp-tbl th:first-child:not(:only-child){width:38%}
   .hp-tbl tr:first-child th:not(:only-child),.hp-tbl tr:first-child th:has(+th){width:auto;white-space:nowrap}
   .hp-steps li{padding:var(--s3) var(--s3) var(--s3) 50px}

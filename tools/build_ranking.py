@@ -7,7 +7,7 @@
   dump_dir/gpres/*.json  … 笑神グランプリの終わった回の結果（TOP100）
   dump_dir/news/ban.json・bdhide.json・gp.json … 利用停止・かくした記録・笑神GPのお題の一覧
 芸名は出さない（ユーザーの希望）。利用停止の人・かくした記録・消したネタ・禁止の言葉をふくむネタ・通報3件以上のネタは出さない。
-ランキング（11-22 ユーザー）：お題合戦のレート・1先の鬼の連勝・笑神グランプリ。並べ方はゲームの bpRows と同じ。
+ランキング（11-22 ユーザー）：お題合戦のレート（rkratep・永世だけ）・1先の鬼の連勝・笑神グランプリ。並べ方はゲーム（版2990）と同じ。
 """
 import json, sys, os, glob, datetime
 
@@ -44,10 +44,8 @@ def num(x):
     try: return float(x[0]) if isinstance(x, list) and x else 0
     except Exception: return 0
 def value(e, k, per):
-    """ゲームの bpRows と同じ数え方。rkrate：週＝今週上がった分・月＝今月いちばん高いレート・永世＝いまのレート。oni：その期間の最高連勝。"""
+    """ゲームの bpRows と同じ数え方。rkratep（お題合戦のレート）：永世＝いまのレートだけ（週間・月間はゲームにない）。oni：その期間の最高連勝。"""
     if per == "all": return float(e.get("a") or 0)
-    if k == "rkrate":
-        return num((e.get("m") or {}).get(mk)) if per == "month" else num((e.get("w") or {}).get(week_days[0]))
     D = {d: y for d, y in (e.get("d") or {}).items() if d <= today}  # 未来の日付は数えない
     if per == "month":
         best = num((e.get("m") or {}).get(mk))
@@ -71,8 +69,13 @@ def board_of(k, per, n=50):
         res.append(o)
     return res
 PER = ["week", "month", "all"]
-rate = {p: board_of("rkrate", p) for p in PER}
+rate = {"week": [], "month": [], "all": board_of("rkratep", "all")}
 oni = {p: board_of("oni", p) for p in PER}
+
+def like_avg(v):
+    """ええやんの平均（1〜5）。likes＝笑のマークの合計・ln＝付けた人数（ゲームの lkAvg と同じ。前の10点満点の採点 rsum・rn は使わない）。"""
+    try: return (v.get("likes") or 0) / v["ln"] if v.get("ln") else 0
+    except Exception: return 0
 
 # ---------- 笑神グランプリ（いちばん新しい、終わった回） ----------
 PICS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "odai_pics.json"), encoding="utf-8"))
@@ -88,17 +91,16 @@ for o in sorted(gp_list, key=lambda o: -int(o["no"])):
     pic = PICS.get(str(o.get("sid") or ""))
     gp = {"no": disp.get(int(o["no"]), int(o["no"])), "odai": str(o.get("t") or "")[:80], "kind": o.get("k") or "t", "pic": ("assets/img/odai/" + pic) if pic else "",
           "n": int(r.get("n") or 0), "end": int(o.get("end") or 0),
-          "rows": [{"rank": i + 1, "text": str(v.get("text") or "")[:40], "likes": int(v.get("likes") or 0), "av": round((v.get("rsum") or 0) / v["rn"], 1) if v.get("rn") else 0} for i, v in enumerate(rows[:10])]}
+          "rows": [{"rank": i + 1, "text": str(v.get("text") or "")[:40], "likes": int(v.get("likes") or 0), "av": round(like_avg(v), 1)} for i, v in enumerate(rows[:10])]}
     break
 
-# ---------- 殿堂（80点以上）。並びはゲームと同じ：点数 → みんなの評価の平均 → いいね → 新しい方 ----------
+# ---------- 殿堂（80点以上）。並びはゲームと同じ：ええやん（笑のマーク）の合計 → 平均 → 点数 → 新しい方 ----------
 def ok(v):
     if not v or not v.get("text") or v.get("id") in ban_t or v.get("uid") in ban_u: return False
     if (v.get("repn") or 0) >= 3 or (v.get("score") or 0) < 80: return False
     return not bad_text(v.get("text"), v.get("ctx"))
 def key(v):
-    rn = v.get("rn") or 0
-    return (-(v.get("score") or 0), -((v.get("rsum") or 0) / rn if rn else 0), -(v.get("likes") or 0), -(v.get("at") or 0))
+    return (-(v.get("likes") or 0), -like_avg(v), -(v.get("score") or 0), -(v.get("at") or 0))
 def slim(v):
     pic = PICS.get(str(v.get("sid") or ""))
     return {"pic": ("assets/img/odai/" + pic) if pic else "", "odai": str(v.get("ctx") or "")[:60], "text": str(v.get("text") or "")[:60], "score": v.get("score") or 0, "likes": v.get("likes") or 0, "kind": v.get("kind") or "", "at": v.get("at") or 0}

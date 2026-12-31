@@ -828,6 +828,8 @@ body{background:transparent!important}
 .rk-list b{font-size:24px;text-align:center;font-family:var(--f-en)}
 .rk-list em{font-style:normal;font-family:var(--f-en);font-size:26px;color:var(--shu)}
 .rk-list em small{font-size:13px;margin-left:2px;color:var(--ink)}
+.rk-kyu{display:inline-block;margin-left:8px;padding:0 8px;border:2px solid var(--ink);border-radius:999px;background:#fff;font-style:normal;font-size:.86em;line-height:1.6;white-space:nowrap}
+.rk-kyu.kS{background:#ffd84d}.rk-kyu.kA{background:#ffc9b3}.rk-kyu.kB{background:#cfe3ff}
 .rk-hall{display:grid;gap:8px;max-height:520px;overflow:auto;padding-right:4px}
 .rk-hall li{display:grid;grid-template-columns:30px 1fr;gap:10px;padding:10px 12px;border:2px solid var(--ink);border-radius:12px;background:#fffdf3}
 .rk-hall i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-family:var(--f-en);font-size:15px}

@@ -36,5 +36,8 @@ H.CATS.forEach(C => { const file = R.cUrl(C.id); keep.add(file);
 /* もう使わない質問のページを消す */
 fs.readdirSync(ROOT).filter(f => /^help-.+\.html$/.test(f) && !keep.has(f)).forEach(f => { fs.unlinkSync(path.join(ROOT, f)); console.log("消した", f); });
 fs.writeFileSync(path.join(ROOT, "help.html"), put(tpl, R.list("")));
-const sp = path.join(ROOT, "support.html"); fs.writeFileSync(sp, put(fs.readFileSync(sp, "utf8"), R.home()));
+const sp = path.join(ROOT, "support.html");
+/* よくある質問の検索エンジン用のデータも、毎回 help-data.js から作り直す（01-01：手で入れた古い数字が残っていた） */
+const popLd = `<script type="application/ld+json">${JSON.stringify({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": H.POP.map(id => H.byId[id]).map(a => ({"@type": "Question", "name": a.t, "acceptedAnswer": {"@type": "Answer", "text": short(a)}}))})}</script>`;
+fs.writeFileSync(sp, put(fs.readFileSync(sp, "utf8"), R.home()).replace(/<script type="application\/ld\+json">\{"@context": ?"https:\/\/schema\.org", ?"@type": ?"FAQPage"[\s\S]*?<\/script>/, () => popLd));
 console.log(`作った：質問 ${H.ARTS.length}・分類 ${H.CATS.length}（合計 ${n} ページ）＋ support.html・help.html`);
