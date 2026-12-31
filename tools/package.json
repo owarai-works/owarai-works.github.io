@@ -1,0 +1,14 @@
+{
+  "name": "owarai-dojo-homepage-tools",
+  "private": true,
+  "description": "ホームページのコードを読みやすくそろえる道具（公開するページには使わない）",
+  "scripts": {
+    "format": "prettier --print-width 110 --log-level warn --write ../assets/js/*.js *.js seo/*.js && prettier --print-width 120 --log-level warn --write ../assets/css/*.css",
+    "lint": "cd .. && tools/node_modules/.bin/eslint --config tools/eslint.config.mjs assets/js tools/*.js"
+  },
+  "devDependencies": {
+    "eslint": "9.39.1",
+    "js-beautify": "2.1.0",
+    "prettier": "3.8.1"
+  }
+}

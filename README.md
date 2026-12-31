@@ -5,14 +5,44 @@
 - **ゲームの数字が変わったら、ここを直す**（全部、版2990 と見くらべた）：`assets/js/help-data.js`（質問ページ64こ。直した記事は `u:` の日付も）・`assets/js/faq-bot.js`・`game.html`・`index.html`・`banzuke.html`・`hall.html`・`assets/js/ranking.js`・`tools/build_ranking.py`・`tools/build_seo.js`（llms.txt）。
   - とくに変わりやすい物：回答回数（ふつう100・CMカット150／180／200・動画＋5）、コインの値段、ライフ全回復500、修行＋30、芸名3週間、チャレンジの特典（合計400・500・600点）、笑神GPの決まり、レート（0から・永世だけ・級S〜D）、ええやんは5段階（10点満点の採点はなくなった）、バトルモード6つ（「CPU戦」というモードはもうない）。
 
-GitHub Pages でそのまま公開できる、ふつうの HTML のホームページです（作るための道具はいりません）。
+GitHub Pages でそのまま公開できる、ふつうの HTML のホームページです。
+
+## コードのしくみ（まずここを読む）
+**直したら、公開の前に毎回 `bash tools/bump.sh`**（はじめてのチャットでは、先に `npm install --prefix tools`）。番号（`?v=`）・作るページ・ヘッダー・コードの形・sitemap.xml が全部そろう。何回動かしても同じ結果になる。最後に `npm run lint --prefix tools` で JavaScript を点検する（注意0件を保つ）。
+
+### 手で直す物・道具が書く物
+| 直したい所 | 直すファイル |
+|---|---|
+| ヘッダー・メニュー・下の欄・書体・アクセス解析 | `tools/layout.js`（HTML に書いてある分は、道具が毎回書き直す） |
+| トップ・ゲーム紹介・キャラ・ランキング・殿堂・規約など | それぞれの `.html` の `<main>` の中と `<head>` |
+| サポートの質問（help*.html） | `assets/js/help-data.js`（形は `assets/js/help.js` の `R`） |
+| 読みもの（ogiri・odai・boke・tsukkomi） | `tools/seo/pages.js`・`tools/seo/odai.json` |
+| お知らせ（news-*.html と一覧） | `assets/js/news-data.js` |
+| キャラクター紹介の文と絵 | `assets/js/characters.js` の `CHARACTERS` |
+
+### CSS（`assets/css/`）
+- どのページも `site.css` → 共通の話題（`feature`・`ranking`・`wow`・`comic` のうち使う物だけ）→ ページ専用（`home`・`game`・`chara`・`guide`・`legal`・`help`）の順に読む。前の pop.css・type.css はなくなり、中身はこの中に分けた。
+- 色・書体・影は `site.css` のはじめの変数（`:root`）。HTML に `style="…"` は書かない（絵の名前と、部品ごとの色 `--kc` などの変数だけはよい）。
+- `!important` と `:not(#a)` は、これ以上ふやさない。効かないときは、同じ部品の前の書き方を直す。
+
+### JavaScript（`assets/js/`・全部 `defer`。`prep.js` だけ `<head>` ですぐ動く）
+| ファイル | 役目 |
+|---|---|
+| site.js | 設定（`SITE`・`OW_YT`）・メニュー・ページの移動・動画の小窓・字の大きさ |
+| bgm.js / sfx.js | BGM と右下のボタン / 効果音 |
+| hero.js・swipe.js | トップだけ：メインの絵と映像 / スマホの1スワイプ1話題 |
+| wow.js・roam.js・catch.js・fun.js・fun2.js | 開演の演出・カットイン・キャッチコピー・飾り |
+| waza.js・comic.js・ranking.js | 格闘の映像 / 漫画 / ランキングと殿堂 |
+| characters.js・news.js・subnav.js・help.js | キャラ・お知らせ・ゲーム紹介の目次・サポートのページ専用 |
+| faq-bot.js | 葵の質問ボット |
+- ページを移っても動くように、ページ専用のファイルは `window.ow○○Mount` を作り、`site.js` の `MOUNTS` に名前を足す。
 
 ## 引き継ぎ（2026-11-22 時点・ゲーム版2145の内容に更新ずみ）
 - **公開先**：https://owarai-works.github.io/ （公開リポジトリ `owarai-works/owarai-works.github.io` の main。GitHub Pages）。
 - **元のファイル**：ゲームのリポジトリ `owarai-works/owarai-dojo` のブランチ `claude/determined-ride-5ngwy8` の `homepage/`。直したら homepage/ にコミット → 公開リポジトリに `cp -r homepage/. ../owarai-works.github.io/` して push（両方に入れる）。
   - 公開リポジトリだけにあるもの：`assets/data/ranking.json`（毎週日曜19時の自動更新が書く。homepage/ には置かない）。
 - **今は「準備中」**：`assets/js/prep.js` の `PREP = true`。全ページ「ただいま準備中！」の幕・検索に出さない（noindex）。運営が中身を見る：`?preview=nandeyanen`（そのタブのあいだだけ）。**公開するとき**は「準備中の幕（公開前）」の手順。
-- **毎回の決まり（ユーザーの希望）**：返事は日本語・初心者向け。更新したら返事の最後に毎回ホームページのリンク。幅390px・320px・パソコンで確かめる（Playwright＋`python3 -m http.server`）。直したら HTML の `?v=` を新しくする（古いファイルが残らないように）：`for f in *.html; do sed -i -E "s#(assets/(js|css)/[a-z0-9-]+\.(js|css))\?v=[0-9]+\"#\1?v=$(date +%m%d%H%M)\"#g" $f; done`
+- **毎回の決まり（ユーザーの希望）**：返事は日本語・初心者向け。更新したら返事の最後に毎回ホームページのリンク。幅390px・320px・パソコンで確かめる（Playwright＋`python3 -m http.server`）。直したら `bash tools/bump.sh`（古いファイルが残らないように、番号もそろう）
 - **デザインの決まり**：明るい爆笑お笑い（クリーム・黄・朱・太い黒ふち）。文字は重ねない・影やふち取りで読みにくくしない（読ませる文は Noto Sans JP）。芸名は出さない。殿堂はイラストのあるお題だけ。運営者名は「ライトルーム お笑い運営部」。黒田・紫音はキャラ紹介に出さない。
 - **スケジュールのタスク**：「お笑い道場 ランキング・殿堂の更新」（trig_01RQjzWrXThVZFmS3oGexnFB、毎週日曜19時 日本時間）。ゲームのデータベースを読むだけ → `tools/build_ranking.py` → ranking.json を push。
   - 11-03〜11-21 は「push が 403」で失敗していた（タスクのセッションにこのリポジトリが入っていなかった）。11-22 にタスクの手順のはじめで `add_repo`（push）を呼ぶように直した。次の実行で push できたか、公開リポジトリのコミット「ランキング・殿堂を更新」で確かめる。
@@ -23,9 +53,9 @@ GitHub Pages でそのまま公開できる、ふつうの HTML のホームペ�
 - ランキング（`banzuke.html`・`ranking.js`・`build_ranking.py`）：**お題合戦レート／1先の鬼の連勝／笑神グランプリ**（11-22 ユーザーが選んだ）。ゲームの記録は `rank/<uid>`（v=2）から読む（前の boards/pvppoint_* は古い）。笑神GPは `news/gp` と `gpres/<回>`。
 - モードの紹介：HOME の「腕だめしモードもたっぷり！」（#newmode・11-22 ユーザー「NEWモードではない、最初からあるものとして」）、ゲーム紹介の「格闘王への道」（#djroad）・「段位認定・称号」（#dan）・「難しさとモード」（#odai2）。ロゴは `lg_*.webp`、段位と称号の絵は `dan_sheet.webp`・`ttl_sheet.webp`（ゲームの img/logo・img/ic から）。
 - 絵をキャラクターシートどおりに直した（11-22 ユーザー「気猫のマイク・扇子の柄・百萌の襟の柄・草履の鼻緒の色」）：hero・hero_m・ogp・pv_poster・pv.mp4（Vidu Q4 オフピーク）・kv_poster・kv_sp.mp4（ゲームの kv.webp・title_kv.mp4）・ch_*_1・st_*・fun のちびキャラ7枚・boss・battle・bn_*・m_mix・m_tsk・wp_area4・wp_area6・hd_banzuke。**気猫はマイクを持たない**（シートにない）。アイドル衣装の ch_*_2 は手持ちマイクのまま（衣装の絵）。
-- **スマホ（幅760px以下）の HOME とゲーム紹介は、下にスワイプするたびに1つの話題が1画面に収まる**（11-22 ユーザー）。`site.js` の `owSnap`（html.snap・横スワイプのカード `HS`・入りきらない話題は .wrap を zoom で縮める・0.6まで）と `pop.css` の「html.snap」。話題を足すときは、1画面（390×844 で 786px、Safari のバーありで約606px）に入るか `panels.js` 方式で確かめる。
-- **TOP（index.html）の並び（11-22 ユーザー）**：メインビジュアル → NEWS → FOR YOU → HOT POINT → ODAI → ODAI GASSEN → RANKING → MINI GAME → 配信のお知らせ。話題ごとに地の色を 黄・ピンク（百萌）・青（葵）で変える（pop.css の bg-y・bg-p・bg-b・はっきりした色＋上に黒い線）。パソコン（幅1024px以上）はページ全体を zoom 1.25 で大きく（11-22 ユーザー「PCで文字が小さすぎる」）。ダウンロードの帯は 11-22 に消した。
-- **スマホは1スワイプで1話題（scroll-snap mandatory）・中身は縮めない**（zoom は iPhone で幅がはみ出すので使わない）：1画面に入るように、スマホでは出す物をしぼる（pop.css の「ワンスワイプ」の所）。数字の欄は別の話題（#facts）。上の「おしらせまで」の帯の分も --hdh に入れる。英語のタイトルはどの地でも影・ふちなし。欄の最後のひと言（呼びかけ）とボタンは大きく。
+- **スマホ（幅760px以下）の HOME とゲーム紹介は、下にスワイプするたびに1つの話題が1画面に収まる**（11-22 ユーザー）。`swipe.js` の `owSnap`（html.snap・横スワイプのカード `HS`・入りきらない話題は .wrap を zoom で縮める・0.6まで）と `site.css`・`home.css` の「html.snap」。話題を足すときは、1画面（390×844 で 786px、Safari のバーありで約606px）に入るか `panels.js` 方式で確かめる。
+- **TOP（index.html）の並び（11-22 ユーザー）**：メインビジュアル → NEWS → FOR YOU → HOT POINT → ODAI → ODAI GASSEN → RANKING → MINI GAME → 配信のお知らせ。話題ごとに地の色を 黄・ピンク（百萌）・青（葵）で変える（site.css の bg-y・bg-p・bg-b・はっきりした色＋上に黒い線）。パソコン（幅1024px以上）はページ全体を zoom 1.25 で大きく（11-22 ユーザー「PCで文字が小さすぎる」）。ダウンロードの帯は 11-22 に消した。
+- **スマホは1スワイプで1話題（scroll-snap mandatory）・中身は縮めない**（zoom は iPhone で幅がはみ出すので使わない）：1画面に入るように、スマホでは出す物をしぼる（site.css・home.css の「html.snap」の所）。数字の欄は別の話題（#facts）。上の「おしらせまで」の帯の分も --hdh に入れる。英語のタイトルはどの地でも影・ふちなし。欄の最後のひと言（呼びかけ）とボタンは大きく。
 - **字体（11-22 ユーザー「読みやすいフォントに」）**：見出しも本文も M PLUS Rounded 1c（見出し900・本文500）。英語の大見出しは Bebas Neue のまま。パソコンは字を20px以上（owMinFont）。
 - **字の色の点検**：`node tools/contrast.js <url> out 1440 900` → `python3 tools/contrast.py out`（字と、その下の地の明るさの差・暖色に暖色＝WW を全部の字で出す。11-22 ユーザー「暖色に暖色を使うな。全ページ調べて直せ」）。パソコンでは site.js の `owMinFont` が16pxより小さい字を16pxにする。
 - **X と YouTube**（11-22）：`site.js` の `SITE.sns`。トップの絵の中（data-sns）と、全ページのフッターにアイコン。
@@ -50,7 +80,7 @@ GitHub Pages でそのまま公開できる、ふつうの HTML のホームペ�
 | banzuke.html | ランキング（お題合戦レート＝永世だけ・1先の鬼＝週間・月間・永世・笑神グランプリ。上位50。記録がないあいだは見本） |
 | hall.html | みんなの殿堂（イラストのお題だけ・30件。記録がないあいだは見本） |
 | support.html | サポートの入口（検索・よく見られている質問・分類のカード・葵の質問ボット・お問い合わせ。App Store の「サポートURL」） |
-| help.html・help-*.html | サポートの質問ページ。`help-<質問>.html`（63）・`help-c-<分類>.html`（11）・`help.html`（検索の結果）。中身は `assets/js/help-data.js`（数字はゲームと同じにする）。**直したら `node tools/build_help.js` で作り直す**（中身を前もって HTML に書きこむ。iPhone で中身が出なかったため・12-20）。動きは `assets/js/help.js`・見た目は `assets/css/help.css` |
+| help.html・help-*.html | サポートの質問ページ。`help-<質問>.html`（63）・`help-c-<分類>.html`（11）・`help.html`（検索の結果）。中身は `assets/js/help-data.js`（数字はゲームと同じにする）。**直したら `bash tools/bump.sh` で作り直す**（中身を前もって HTML に書きこむ。iPhone で中身が出なかったため・12-20）。動きは `assets/js/help.js`・見た目は `assets/css/help.css` |
 | privacy.html / terms.html | プライバシーポリシー（App Store の URL）／利用規約 |
 | tokushoho.html | 特定商取引法・資金決済法に基づく表示（ゲームの TOKU と同じ文。フッターからリンク） |
 | 404.html | ページが見つからないとき |
@@ -66,7 +96,6 @@ GitHub Pages でそのまま公開できる、ふつうの HTML のホームペ�
 ## 絵・動画
 - `assets/img/hero.webp`：パソコンのメイン画像（Higgsfield で作成。元は `docs/homepage/gen/hero_a.png`）
 - `assets/vid/pv.mp4`：ムービー（Vidu Q4 で hero_a から作成）
-- `assets/css/pop.css`：明るい「爆笑お笑い」テーマ（クリーム・黄色・朱、太い黒ふち＋ずらした影）。ほかのCSSのあとに読む
 - `assets/vid/kv_sp.mp4`：スマホのメイン動画（ゲームのタイトル動画）
 - そのほかは、ゲームの絵（`img/`）を小さくしたもの。ゲームの画面写真 `ss_*.webp` は Playwright で撮影。
 
@@ -76,7 +105,7 @@ GitHub Pages でそのまま公開できる、ふつうの HTML のホームペ�
 - 本物のAIにする（あとで）：サーバー（例：Cloudflare Workers）で Claude API を呼ぶ口を作り、`site.js` の `SITE.aiEndpoint` にそのURLを入れる。よくある質問で答えられないときだけ `{q, history}` を POST し、`{answer}` を表示する。APIキーはサーバー側だけに置く（ページに書かない）。
 
 ## ページの切りかえ（BGM を止めない）
-- `site.js` の最後：サイトの中のリンクを押すと、ページを読み直さずに `<main>` だけ入れかえる（BGM が続く）。新しいページを作ったら、`<main>` の中に中身、`<body data-page="…">` を付ける。ページ専用の `<script>`（src なし）は入れかえたあとに実行される。
+- `site.js` の最後：サイトの中のリンクを押すと、ページを読み直さずに `<main>` だけ入れかえる（BGM が続く）。新しいページを作ったら、`<main>` の中に中身、`<body data-page="…">` を付ける。ページ専用の動きは、`window.ow○○Mount` を作って `MOUNTS` に足す（上の「JavaScript」）。
 - SEO：各ページの title・description・OGP・canonical・構造化データ（JSON-LD）、`sitemap.xml`・`robots.txt`。
 
 ## 見てるだけで楽しい演出（`assets/js/fun.js`）
@@ -112,7 +141,7 @@ GitHub Pages でそのまま公開できる、ふつうの HTML のホームペ�
 - 1 欄が出るたびに客席の笑い声（合成・BGMがONのときだけ）と「ワハハ」／2 画面左下でシスターズが欄に合わせて実況／4 時間帯（朝・昼・夕・夜・夜中）で背景と提灯、夜中は百萌が居眠り／5 季節の飾り（春＝桜・夏＝花火・秋＝紅葉・冬＝雪、正月・ハロウィン・クリスマスはロゴの横に印）／6 ページを移るときの幕（site.js の go から owCurtainClose/Open）／8 1分20秒見た人へのお礼と紙吹雪（見はじめて20秒でメニューの下に横いっぱいの帯が出て60秒カウントダウン。3人×3種類＝9種類からランダム・1回の訪問で1度）。
 
 ## YouTube の動画（11-22）
-- 動画のIDは `assets/js/site.js` の `YT`（pv＝PV、op＝オープニング。h＝横・v＝縦のショート）。差しかえはここだけ直す。
+- 動画のIDは `assets/js/site.js` の `OW_YT`（pv＝PV、op＝オープニング。h＝横・v＝縦のショート）。差しかえはここだけ直す。
 - ボタンやカードに `data-yt="pv"` か `data-yt="op"` を付けると、押したときに画面いっぱいの小窓で再生する。スマホ（幅760px以下・縦向きのタブレット）は縦のショート、パソコンは横。再生中は BGM を止め、閉じたら戻す。
 - 置いている場所：トップの一番上（PVの再生ボタン・「オープニング映像」の小さなボタン）、ゲーム紹介の見出し（PVのカード）、キャラクターの一覧の上（オープニングのカード）。
 - 検索向けに、index・game・characters の head に VideoObject（JSON-LD）を書いている。
@@ -121,15 +150,15 @@ GitHub Pages でそのまま公開できる、ふつうの HTML のホームペ�
 - トップの赤いキャッチコピーの帯の左はし（`assets/js/catch.js` の `counter`）。数えるのは無料の外のサービス counterapi.dev（`owarai-works-github-io/top`）。同じタブでは1回だけ数える。読めないときは出さない。5桁（99999の次は00000に戻る）。
 
 ## 漫画のコーナー（11-22）
-- トップのミニゲームの下（#comic）。表紙 cm_cover・第1話の4ページ cm_e01_p1〜4・各話の1コマ目 cm_th01〜05（ゲームの img/comic から）。表紙を押すと試し読み（site.js の [data-comic]）→ 最後に「続きはアプリで」。
-- トップの背景：パソコンは YouTube のOP（横）を音なしで流す（site.js の .hero-yt）、スマホは assets/vid/op_sp.mp4。BGM は assets/bgm/op.mp3（OPソング）。
+- トップのミニゲームの下（#comic）。表紙 cm_cover・第1話の4ページ cm_e01_p1〜4・各話の1コマ目 cm_th01〜05（ゲームの img/comic から）。表紙を押すと漫画プレーヤー（comic.js）が開く。
+- トップの背景：パソコンは YouTube のOP（横）を音なしで流す（hero.js の .hero-yt）、スマホは assets/vid/op_sp.mp4。BGM は assets/bgm/op.mp3（OPソング）。
 - 漫画プレーヤー（11-22）：assets/js/comic.js。「今すぐ読む」([data-comic-play]) で第1話をコマ送り＋声（assets/comic/k01.mp3）＋音楽（bgm01.mp3）。コマの位置と声の時間は assets/comic/e01.json（ゲームの COMIC_KOMA[1]）。再生中はホームページのBGMを止め、閉じたら再開。第2〜5話の小さな絵はぼかし済み。
 - **12-28 作り直し**：ゲーム（版2912）の `comicRead` のコマ送りを移した。絵 `assets/comic/e01.webp`・声 `k01.mp3`・音楽 `bgm01.mp3`・データ `e01.json`（ゲームの `COMIC_KOMA[1]`）は、ゲームのファイルと同じ。ゲームで第1話を直したら、4つまとめて入れかえて `comic.js` の `V` の数字も変える。
 
 ## パソコンの大きさと文字（12-31）
 - **倍率**：`assets/js/prep.js` の先頭が、画面の幅から `--z`（幅2880pxで1.25倍）を決める。どのパソコンでも、ブラウザの拡大率が100％でも50％でも、画面の幅に対して同じ割合で見える（ユーザー「ノートパソコンの50％表示がちょうどよい」）。
 - CSS で画面の幅・高さを使うときは、`3vw` ではなく `calc(var(--vw,1vw)*3)`、画面いっぱいは `calc(100vw / var(--z,1))` と書く。
-- **文字の大きさ・強弱・余白**：パソコンは `assets/css/type.css` にまとめてある（見出し54・決めのひと言48・カード見出し34/28・説明27・本文24・注意書き20）。スマホには効かない。
+- **文字の大きさ・強弱・余白**：パソコンは `site.css` の `--t-` の変数と、各CSSの `@media (min-width: 1024px)` にある（見出し54・決めのひと言48・カード見出し34/28・説明27・本文24・注意書き20）。スマホには効かない。
 - HOME の「お試しで1問」「数字で見る お笑い道場」は、ユーザーの希望で消した。
 
 ## 検索・AI検索の対策（01-01 ユーザー「ボケて・大喜利・お笑い道場で上に来るように」）

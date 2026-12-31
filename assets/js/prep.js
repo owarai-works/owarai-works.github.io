@@ -1,14 +1,25 @@
-/* ---------- パソコンの大きさ合わせ（12-31 ユーザー「私のノートパソコンの50％表示がちょうどよい」） ----------
-   幅1024px以上は、画面の幅に対していつも同じ割合で見せる。基準は幅2880px（14型ノートの50％表示）で1.25倍。
+/* ---------- パソコンの大きさ合わせ ----------
+   幅1024px以上は、画面の幅に対していつも同じ割合で見せる（基準は幅2880pxで1.25倍）。
    だから、どのパソコンでも・ブラウザの拡大率が100％でも50％でも、同じ見え方になる。
-   ・--z … ページ全体の倍率（pop.css の html{zoom:var(--z)}）　・--vw / --vh … 「画面の1％」を、その倍率に合わせて直した長さ */
+   ・--z … ページ全体の倍率（site.css の html{zoom:var(--z)}）
+   ・--vw / --vh … 「画面の1％」を、その倍率に合わせて直した長さ */
 (() => {
-  const R = document.documentElement, set = () => {
-    if (innerWidth < 1024) { ["--z", "--vw", "--vh"].forEach(k => R.style.removeProperty(k)); return; }
-    const z = Math.min(2.5, Math.max(matchMedia("(pointer:coarse)").matches ? .75 : .6, innerWidth / 2304));
-    R.style.setProperty("--z", z.toFixed(4)); R.style.setProperty("--vw", (innerWidth / z / 80).toFixed(3) + "px"); R.style.setProperty("--vh", (innerHeight / z / 80).toFixed(3) + "px");
-  };
-  set(); addEventListener("resize", set);
+  const R = document.documentElement,
+    set = () => {
+      if (innerWidth < 1024) {
+        ["--z", "--vw", "--vh"].forEach((k) => R.style.removeProperty(k));
+        return;
+      }
+      const z = Math.min(
+        2.5,
+        Math.max(matchMedia("(pointer:coarse)").matches ? 0.75 : 0.6, innerWidth / 2304),
+      );
+      R.style.setProperty("--z", z.toFixed(4));
+      R.style.setProperty("--vw", (innerWidth / z / 80).toFixed(3) + "px");
+      R.style.setProperty("--vh", (innerHeight / z / 80).toFixed(3) + "px");
+    };
+  set();
+  addEventListener("resize", set);
 })();
 /* =========================================================
    公開前の「準備中」の幕
@@ -18,15 +29,19 @@
    ※ 中身のファイルは公開リポジトリにあるので、くわしい人は見られる。かんたんな目かくし。
    ========================================================= */
 (() => {
-  const PREP = true, KEY = "nandeyanen";
+  const PREP = true,
+    KEY = "nandeyanen";
   try {
-    localStorage.removeItem("ow-preview");  /* 前のしくみ（ずっと覚える）は使わない */
+    localStorage.removeItem("ow-preview"); /* 前のしくみ（ずっと覚える）は使わない */
     const q = new URLSearchParams(location.search).get("preview");
     if (q === KEY) sessionStorage.setItem("ow-preview", "1");
     if (q === "off") sessionStorage.removeItem("ow-preview");
     if (!PREP || sessionStorage.getItem("ow-preview") === "1") return;
-  } catch (e) { if (!PREP) return; }
-  const H = document.documentElement; H.classList.add("prep");
+  } catch {
+    if (!PREP) return;
+  }
+  const H = document.documentElement;
+  H.classList.add("prep");
   const st = document.createElement("style");
   st.textContent = `html.prep,html.prep body{overflow:hidden!important;height:100%}
 html.prep body > *:not(.prep-wall){display:none!important}
@@ -43,12 +58,17 @@ html.prep body > *:not(.prep-wall){display:none!important}
 .prep-sis img:nth-child(2){animation-delay:-.45s}.prep-sis img:nth-child(3){animation-delay:-.9s}
 @keyframes prepHop{to{transform:translateY(-10px) rotate(3deg)}}`;
   document.head.append(st);
-  const wall = () => { if (document.querySelector(".prep-wall")) return;
-    const w = document.createElement("div"); w.className = "prep-wall"; w.setAttribute("role", "main");
+  const wall = () => {
+    if (document.querySelector(".prep-wall")) return;
+    const w = document.createElement("div");
+    w.className = "prep-wall";
+    w.setAttribute("role", "main");
     w.innerHTML = `<div class="prep-in"><img class="logo" src="assets/img/logo.webp" alt="ボケて！ツッコんで！お笑い道場なんでやねん！"><h1>ただいま準備中！</h1>
       <div class="prep-sis" aria-hidden="true"><img src="assets/img/fun/k_jump.webp" alt=""><img src="assets/img/fun/a_smug.webp" alt=""><img src="assets/img/fun/m_wave.webp" alt=""></div>
       <p>公式ホームページは、ただいま開演の準備中です。<br>幕が上がるまで、もうしばらくお待ちください！</p></div>`;
-    document.body.append(w); };
-  if (document.body) wall(); else document.addEventListener("DOMContentLoaded", wall);
+    document.body.append(w);
+  };
+  if (document.body) wall();
+  else document.addEventListener("DOMContentLoaded", wall);
   window.OW_PREP = true;
 })();

@@ -1,0 +1,457 @@
+/* 開演の演出と、話しかけるシスターズ（assets/js/wow.js と組で使う） */
+
+/* ---------- 開演の演出（幕が開く） ---------- */
+.wow-open {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  transition: opacity 0.45s;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.85) 0 8%, transparent 45%),
+    conic-gradient(from 0deg at 50% 42%, #ff5a8a, #ffb21a, #ffe14d, #5fd36b, #3fb8ff, #7a6bff, #d66bff, #ff5a8a);
+}
+.wow-open.out {
+  opacity: 0;
+  pointer-events: none;
+}
+.wo-rays {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: 240vmax;
+  height: 240vmax;
+  transform: translate(-50%, -50%);
+  animation: woSpin 6s linear infinite;
+  opacity: 0;
+  transition: opacity 0.4s 0.3s;
+}
+.wow-open.go .wo-rays {
+  opacity: 1;
+}
+.wo-cur {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 51%;
+  z-index: 5;
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.3) 0 10px, transparent 10px 30px),
+    linear-gradient(180deg, #d0141e, #6a0810);
+  transition: transform 0.7s cubic-bezier(0.7, 0, 0.3, 1) 0.15s;
+}
+.wo-cur.l {
+  left: 0;
+}
+.wo-cur.r {
+  right: 0;
+}
+.wow-open.go .wo-cur.l {
+  transform: translateX(-101%);
+}
+.wow-open.go .wo-cur.r {
+  transform: translateX(101%);
+}
+.wo-sis {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  z-index: 2;
+}
+.wo-sis img {
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.5));
+}
+.wo-sis .s2 {
+  z-index: 2;
+  height: 105.6% !important;
+}
+.wow-open.go .wo-sis .s1 {
+  transition-delay: 0.45s;
+}
+.wow-open.go .wo-sis .s2 {
+  transition-delay: 0.6s;
+}
+.wow-open.go .wo-sis .s3 {
+  transition-delay: 0.75s;
+}
+.wo-stamp {
+  position: absolute;
+  left: 50%;
+  z-index: 6;
+  transform: translate(-50%, -50%) scale(4) rotate(-14deg);
+  opacity: 0;
+  transition:
+    transform 0.28s cubic-bezier(0.3, 1.6, 0.5, 1),
+    opacity 0.2s;
+  top: 9%;
+}
+
+/* 「なんでやねん！」のハンコ */
+.wo-stamp b {
+  display: block;
+  border: 6px solid #fff;
+  border-radius: 18px;
+  background: var(--shu);
+  color: #fff;
+  font-family: var(--f-disp);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  box-shadow:
+    0 0 0 6px var(--ink),
+    10px 12px 0 var(--ink);
+  font-size: clamp(26px, calc(var(--vw, 1vw) * 5), 52px);
+  padding: 8px 20px;
+  border-width: 4px;
+}
+.wow-open.stamp .wo-stamp {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1) rotate(-8deg);
+}
+.wow-open.stamp {
+  animation: woShake 0.35s;
+}
+.wo-score {
+  position: absolute;
+  left: 50%;
+  z-index: 6;
+  opacity: 0;
+  transition: all 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+  text-align: center;
+  background: var(--gold);
+  border: 5px solid var(--ink);
+  border-radius: 20px;
+  padding: 6px 22px;
+  box-shadow: 8px 8px 0 var(--ink);
+  top: auto;
+  bottom: 7%;
+  transform: translate(-50%, 0) scale(0.3);
+}
+.wo-score small {
+  display: block;
+  font-family: var(--f-en);
+  letter-spacing: 0.2em;
+  font-size: 16px;
+  color: var(--ink);
+}
+.wo-score b {
+  font-family: var(--f-disp);
+  font-weight: 900;
+  font-size: clamp(40px, calc(var(--vw, 1vw) * 10), 72px);
+  color: var(--shu);
+  line-height: 1;
+}
+.wo-score b i {
+  font-style: normal;
+}
+.wow-open.score .wo-score {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+.wo-cf {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+}
+.wow-open.ready .wo-sis,
+.wow-open.ready .wo-stamp,
+.wow-open.ready .wo-score {
+  visibility: hidden;
+}
+.wo-ready {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  transition: opacity 0.3s;
+}
+.wow-open:not(.ready) .wo-ready {
+  opacity: 0;
+  pointer-events: none;
+}
+.wo-ready img {
+  width: min(calc(var(--vw, 1vw) * 78), 460px);
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.6));
+  animation: woLogo 2s ease-in-out infinite;
+}
+.wo-go {
+  padding: 18px 40px;
+  border: 4px solid var(--ink);
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--ink);
+  font-family: var(--f-disp);
+  font-weight: 900;
+  font-size: clamp(22px, calc(var(--vw, 1vw) * 5.5), 32px);
+  box-shadow:
+    6px 6px 0 var(--ink),
+    0 0 0 10px rgba(255, 198, 26, 0.25);
+  cursor: pointer;
+  animation: woGo 1s ease-in-out infinite;
+}
+.wo-ready small {
+  font-weight: 700;
+  font-size: 14px;
+  opacity: 0.85;
+}
+.wo-sis .s1 {
+  height: 100% !important;
+}
+.wo-sis .s3 {
+  height: 106.9% !important;
+}
+
+/* 3人いっしょの大きな絵（sis_bust.webp）が、下から出てくる */
+.wo-bust {
+  width: min(100%, 720px);
+  height: auto;
+  bottom: 0;
+}
+.wo-bust img {
+  object-fit: contain;
+  object-position: bottom;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  transform: translateY(110%) scale(0.9);
+  transform-origin: 50% 100%;
+}
+.wow-open.go .wo-bust img {
+  transform: none;
+}
+.wow-open.stamp .wo-bust img {
+  animation: woBustHop 0.5s ease-out 1;
+}
+.wow-open .wo-rays {
+  background: repeating-conic-gradient(from 0deg, rgba(255, 255, 255, 0.45) 0 8deg, transparent 8deg 18deg);
+}
+.wow-open .wo-ready small {
+  color: var(--ink);
+  background: #fff;
+  border-radius: 999px;
+  padding: 2px 12px;
+  text-shadow: none;
+}
+.wo-cur.l,
+.wo-cur.r {
+  border: 0;
+}
+html body .wo-bust img {
+  transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.3, 1) 0.45s !important;
+}
+
+@media (min-width: 761px) {
+  .wo-bust img {
+    max-height: calc(var(--vh, 1vh) * 64);
+  }
+}
+
+@media (max-width: 760px) {
+  .wo-bust img {
+    max-height: calc(var(--vh, 1vh) * 78);
+    width: 100%;
+  }
+  .wo-bust {
+    width: 100%;
+    left: 0;
+    transform: none;
+  }
+}
+
+/* ---------- こんな人におすすめ ---------- */
+.fit-list li:nth-child(2n) {
+  transform: rotate(0.6deg);
+}
+.fit-list li:nth-child(2n + 1) {
+  transform: rotate(-0.5deg);
+}
+
+/* ---------- 話しかけるシスターズ・数字の演出 ---------- */
+
+/* カットインは画面の上（メニューのすぐ下）に出す（下のボタンや答えにかぶせない） */
+.wow-cut {
+  position: fixed;
+  z-index: 58;
+  display: flex;
+  gap: 6px;
+  pointer-events: none;
+  transition: transform 0.45s cubic-bezier(0.2, 1.4, 0.4, 1);
+  bottom: auto;
+  top: calc(var(--hdb, 58px) + 8px);
+  align-items: center;
+}
+.wow-cut.l {
+  left: 0;
+  transform: translateX(-110%);
+}
+.wow-cut.r {
+  right: 0;
+  flex-direction: row-reverse;
+  transform: translateX(110%);
+}
+.wow-cut.on {
+  transform: none;
+}
+.wow-cut img {
+  width: 130px;
+  height: 130px;
+  object-fit: contain;
+  filter: drop-shadow(4px 4px 0 rgba(28, 16, 18, 0.4));
+}
+.wow-cut p {
+  max-width: 220px;
+  padding: 10px 14px;
+  background: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  font-weight: 900;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+  margin-bottom: 0;
+}
+.wow-cut.k-kineko p {
+  border-color: #e0a000;
+  box-shadow: 4px 4px 0 #e0a000;
+}
+.wow-cut.k-aoi p {
+  border-color: #2f6fd6;
+  box-shadow: 4px 4px 0 #2f6fd6;
+}
+.wow-cut.k-momoe p {
+  border-color: var(--sakura-d);
+  box-shadow: 4px 4px 0 var(--sakura-d);
+}
+
+/* 週間ランキングのリセットまでの時間 */
+.wow-reset {
+  display: inline-block;
+  margin: 14px auto 0;
+  padding: 6px 16px;
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff !important;
+  font-weight: 900;
+  font-size: 15px;
+  animation: woBounce 2s ease-in-out infinite;
+}
+.wow-reset b {
+  color: var(--gold);
+  font-size: 1.25em;
+  margin: 0 2px;
+}
+.wow-new {
+  position: absolute;
+  top: -10px;
+  left: -8px;
+  padding: 2px 10px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--shu);
+  color: #fff;
+  font-family: var(--f-en);
+  font-size: 15px;
+  letter-spacing: 0.1em;
+  transform: rotate(-8deg);
+  animation: woGo 1s ease-in-out infinite;
+}
+
+/* チェックが1つずつ入る */
+.wow-tick li > i {
+  transform: scale(0);
+  transition: transform 0.25s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+.wow-tick li.ticked > i {
+  transform: scale(1);
+}
+.wow-tick li {
+  transition: background 0.3s;
+}
+.wow-tick li.ticked {
+  background: #fff8d6;
+}
+
+/* お題のカードが飛び出す */
+.wow-cards li {
+  opacity: 0;
+  transform: translateY(20px) scale(0.8);
+}
+.wow-cards li.in {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.3s,
+    transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+@media (min-width: 1024px) {
+  body:not([data-page="support"]) main .wow-reset {
+    font-weight: 900;
+  }
+  html body:not(#a):not(#b):not([data-page="support"]) main .wow-reset {
+    font-size: 26px !important;
+    line-height: 1.4 !important;
+  }
+  body:not([data-page="support"]) main .wow-reset b {
+    font-size: 34px;
+  }
+}
+
+@media (max-width: 760px) {
+  .wow-cut p {
+    font-size: 13px;
+    padding: 8px 10px;
+    max-width: 220px;
+  }
+  .wow-reset {
+    font-size: 12px;
+    padding: 5px 10px;
+  }
+  .wow-cut img {
+    width: 72px;
+    height: 72px;
+  }
+  .wow-cut {
+    display: none;
+  }
+
+  /* NEW の札は、いちばん上のお知らせの右上の角に置く */
+  .wow-new {
+    left: auto;
+    right: -8px;
+    top: -12px;
+    transform: rotate(8deg);
+  }
+}
+
+/* ---------- 動き（アニメーション） ---------- */
+@keyframes woShake {
+  20% {
+    transform: translate(-8px, 5px);
+  }
+  40% {
+    transform: translate(7px, -6px);
+  }
+  60% {
+    transform: translate(-5px, 3px);
+  }
+  80% {
+    transform: translate(3px, -2px);
+  }
+}
+@keyframes woBustHop {
+  30% {
+    transform: scale(1.03);
+  }
+}

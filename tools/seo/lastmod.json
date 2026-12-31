@@ -1,1 +1,462 @@
-{"ogiri.html":{"h":"56ba45a158d82d5e9441674ffa9d9f22","d":"2027-01-01","p":"2026-12-31"},"odai.html":{"h":"b1c1b4e6f84d5842340cf4061c7da090","d":"2027-01-01","p":"2026-12-31"},"boke.html":{"h":"dea87536c2097f5a205ce6fbdd715c3e","d":"2027-01-01","p":"2026-12-31"},"tsukkomi.html":{"h":"6f621c726aafc2865a22c1458bee3b63","d":"2027-01-01","p":"2026-12-31"},"index.html":{"h":"59897582ea8c72a794a5ac930b89800e","d":"2027-01-01","p":"2026-12-31"},"characters.html":{"h":"5835be14b18aae19d292259585f35439","d":"2026-12-31","p":"2026-12-31"},"game.html":{"h":"470740a485c09f7b92f524f8896ec699","d":"2027-01-01","p":"2026-12-31"},"banzuke.html":{"h":"fdb813637bbd9f4b7d2736a85c1fae81","d":"2027-01-01","p":"2026-12-31"},"hall.html":{"h":"2f1ec6b446382e13ab4937943335d1eb","d":"2027-01-01","p":"2026-12-31"},"news.html":{"h":"f529ee7782d323ea618711e2f8b612bc","d":"2026-12-31","p":"2026-12-31"},"privacy.html":{"h":"5a63d19c942b24a8251c32f1c893456b","d":"2027-01-01","p":"2026-12-31"},"support.html":{"h":"db6b2f096adad70f586cb0c73e731111","d":"2027-01-01","p":"2026-12-31"},"terms.html":{"h":"448e102666bed1d8c13ea831cd62e1ba","d":"2027-01-01","p":"2026-12-31"},"tokushoho.html":{"h":"2e846a4417c9bacc2ab881597fb3ea6f","d":"2027-01-01","p":"2026-12-31"},"news-2026-11-02-appstore.html":{"h":"b74826add2ff54ffa1dd5bdf369a7561","d":"2026-12-31","p":"2026-12-31"},"news-2026-11-02-collab.html":{"h":"0b5fc3bde18dbcdbba494ff38070cb09","d":"2026-12-31","p":"2026-12-31"},"news-2026-11-02-open.html":{"h":"a79d9cef897cfff2e686219f28de67e5","d":"2026-12-31","p":"2026-12-31"},"help-about.html":{"h":"ed4595aa2324e55f8c87ce528005f9d3","d":"2027-01-01","p":"2026-12-31"},"help-ad-fail.html":{"h":"ac4735419b5da5118c38b559a9d6e39e","d":"2027-01-01","p":"2026-12-31"},"help-ad-what.html":{"h":"390eb788e54c569ed8ddcf60d35789c2","d":"2027-01-01","p":"2026-12-31"},"help-ai-count.html":{"h":"1a020ccaf9583208e488b090029cc69b","d":"2027-01-01","p":"2026-12-31"},"help-apple.html":{"h":"77de407b0f407dda715eda3f0847de00","d":"2027-01-01","p":"2026-12-31"},"help-area-wait.html":{"h":"5bb663e66268bc0e886771e3a835141f","d":"2027-01-01","p":"2026-12-31"},"help-battle-modes.html":{"h":"d51d6fab619e608e3b5bbc9f7a57dd15","d":"2027-01-01","p":"2026-12-31"},"help-bug.html":{"h":"17967036d84b492f449eeced727a6685","d":"2027-01-01","p":"2026-12-31"},"help-buy-kids.html":{"h":"498e8f5f640f1b851070a71e72cebbf7","d":"2027-01-01","p":"2026-12-31"},"help-c-account.html":{"h":"1c9eb1689076a761897566b95fd7e1e1","d":"2027-01-01","p":"2026-12-31"},"help-c-ads.html":{"h":"234a6b1c1f171e410ea0f3672da982b2","d":"2027-01-01","p":"2026-12-31"},"help-c-battle.html":{"h":"4927c9d8fd12f9e6ef89f063e715ac86","d":"2027-01-01","p":"2026-12-31"},"help-c-buy.html":{"h":"a4c5803958965e2c15467fef50024f3b","d":"2027-01-01","p":"2026-12-31"},"help-c-coin.html":{"h":"bfe17d8733040c3758a32736b316df32","d":"2027-01-01","p":"2026-12-31"},"help-c-event.html":{"h":"96e5809b79dc278b7ed06fae390a7178","d":"2027-01-01","p":"2026-12-31"},"help-c-gacha.html":{"h":"be2804660154feb2da2dea5bd7cde48a","d":"2027-01-01","p":"2026-12-31"},"help-c-play.html":{"h":"6f02683564e08f0127685283d0ce9266","d":"2027-01-01","p":"2026-12-31"},"help-c-road.html":{"h":"d5106e8dc40e571b0e7f9caaf86b577d","d":"2027-01-01","p":"2026-12-31"},"help-c-start.html":{"h":"87a9341bb827ea0ade4e673e591eb612","d":"2027-01-01","p":"2026-12-31"},"help-c-tech.html":{"h":"ee899b4e6ad181f5227b00fd3280eab1","d":"2027-01-01","p":"2026-12-31"},"help-chars.html":{"h":"fd408b9ce0f08fdecb439fa8e16e20a4","d":"2027-01-01","p":"2026-12-31"},"help-cmcut.html":{"h":"c7b6b70d3ede0026c01732374a6ef214","d":"2027-01-01","p":"2026-12-31"},"help-coin-get.html":{"h":"ac87bef224b1be8a05f6e62147cc4aee","d":"2027-01-01","p":"2026-12-31"},"help-coin-lost.html":{"h":"9e87750c454e68941765121ae8b516cd","d":"2027-01-01","p":"2026-12-31"},"help-coin-price.html":{"h":"5bfe968061e564f2fe0fc39e4e78308b","d":"2027-01-01","p":"2026-12-31"},"help-coin-use.html":{"h":"2c55beffa566134184c41727b62935bd","d":"2027-01-01","p":"2026-12-31"},"help-collab.html":{"h":"8d82c320d34bfa9b188ce83572a07e90","d":"2027-01-01","p":"2026-12-31"},"help-comic.html":{"h":"e4b470b1bf1835ed5f8b525d89d51aea","d":"2027-01-01","p":"2026-12-31"},"help-contact.html":{"h":"a37ee5131b258f25dbde1f71e7b28877","d":"2027-01-01","p":"2026-12-31"},"help-crash.html":{"h":"941a1ce73374169d26cc01cc53ae639c","d":"2027-01-01","p":"2026-12-31"},"help-dan.html":{"h":"e791c49811af615ba71956724477f20a","d":"2027-01-01","p":"2026-12-31"},"help-delete.html":{"h":"84ed9e5d87530d6087c20d3e73fdbbf3","d":"2027-01-01","p":"2026-12-31"},"help-disconnect.html":{"h":"6c1c807b1ade18435c25632ff15c9756","d":"2027-01-01","p":"2026-12-31"},"help-ev-reward.html":{"h":"f6d6b87e5e27d67373475cfc934f1c96","d":"2027-01-01","p":"2026-12-31"},"help-event-day.html":{"h":"2e664e96e002bdc998367aefe2a2af19","d":"2027-01-01","p":"2026-12-31"},"help-friend.html":{"h":"84e57096fcce459f157899aded361c7f","d":"2027-01-01","p":"2026-12-31"},"help-gacha-how.html":{"h":"5bb5658f53d764a6be6792a603099135","d":"2027-01-01","p":"2026-12-31"},"help-gacha-odds.html":{"h":"34df79c16f9abe72b123410bfad8fbbb","d":"2027-01-01","p":"2026-12-31"},"help-gacha-who.html":{"h":"a505775e726e64c717de24ca08ecbf08","d":"2027-01-01","p":"2026-12-31"},"help-gift-later.html":{"h":"617b164d9ca30072906929a3dbd3da54","d":"2027-01-01","p":"2026-12-31"},"help-gp.html":{"h":"d742ccbb42748e034cd29992309155e7","d":"2027-01-01","p":"2026-12-31"},"help-hall.html":{"h":"bb76952e65964b89380242571fe1f281","d":"2027-01-01","p":"2026-12-31"},"help-items.html":{"h":"f95541a251f663839adc4c5944051bd1","d":"2027-01-01","p":"2026-12-31"},"help-kids.html":{"h":"7ab3587c1b5c84dcfc94cc5444d69699","d":"2027-01-01","p":"2026-12-31"},"help-life.html":{"h":"c646b8b1bf7d6696baa117dddebffbaa","d":"2027-01-01","p":"2026-12-31"},"help-login-bonus.html":{"h":"975a7764a42ab808acbb6c97361ae608","d":"2027-01-01","p":"2026-12-31"},"help-lost.html":{"h":"1e5e6f8ce73f242c827cc934d8d17219","d":"2027-01-01","p":"2026-12-31"},"help-match.html":{"h":"f8c6e75513c8a8da525c6935f005e407","d":"2027-01-01","p":"2026-12-31"},"help-mic.html":{"h":"76600b8484dd9b4a68108f53f4c5c4a5","d":"2027-01-01","p":"2026-12-31"},"help-mission.html":{"h":"192ad8d4d4cedb8a2ad62e2fceb7638c","d":"2027-01-01","p":"2026-12-31"},"help-mute.html":{"h":"0e868dd56a967a5d8183200093c6dbc2","d":"2027-01-01","p":"2026-12-31"},"help-myid.html":{"h":"9325ada7b45e188cafb4629611dc74c6","d":"2027-01-01","p":"2026-12-31"},"help-name.html":{"h":"cc8597daf59fe3e2259b72a7d1e43c3e","d":"2027-01-01","p":"2026-12-31"},"help-not-got.html":{"h":"841167eca44e969ab026e53fa733ee80","d":"2027-01-01","p":"2026-12-31"},"help-notice.html":{"h":"84c28ce1302ce609a6b5350de35c8382","d":"2027-01-01","p":"2026-12-31"},"help-odai.html":{"h":"13958a60c2579944b5673c1892ad5158","d":"2027-01-01","p":"2026-12-31"},"help-oni.html":{"h":"3461f995412aca5c71401bfb040069f4","d":"2027-01-01","p":"2026-12-31"},"help-privacy-q.html":{"h":"e7b79d259d23d05a8b62a20cb24f1346","d":"2027-01-01","p":"2026-12-31"},"help-pt-battle.html":{"h":"9113924855d1681d40e3624ac5230c1b","d":"2027-01-01","p":"2026-12-31"},"help-rank.html":{"h":"8d0187550c66d13a9ec880c936199318","d":"2027-01-01","p":"2026-12-31"},"help-referral.html":{"h":"4338ddc455a9d6d4806d06b0cf21f442","d":"2027-01-01","p":"2026-12-31"},"help-refund.html":{"h":"08c40e086e56269c29c2b076c687c6fc","d":"2027-01-01","p":"2026-12-31"},"help-report.html":{"h":"869df732de20dcfeef765cdb5ac6687b","d":"2027-01-01","p":"2026-12-31"},"help-reset.html":{"h":"2bd926c5296c65c22a2ba7b78e374772","d":"2027-01-01","p":"2026-12-31"},"help-restore.html":{"h":"4b2253dffab7affb53c31d5e96c95d3b","d":"2027-01-01","p":"2026-12-31"},"help-road.html":{"h":"6b42e2c9329edaf03321d889224c9951","d":"2027-01-01","p":"2026-12-31"},"help-rules.html":{"h":"c4efbd9a2659d932363df18e366a6390","d":"2027-01-01","p":"2026-12-31"},"help-score.html":{"h":"0f9a5a42a5ed305a64aa6f071346a26c","d":"2027-01-01","p":"2026-12-31"},"help-screen.html":{"h":"3807df48b1cebace2fedc2d189240517","d":"2027-01-01","p":"2026-12-31"},"help-slow.html":{"h":"a298a5ec386764a06e6873f7a452f7bb","d":"2027-01-01","p":"2026-12-31"},"help-sound.html":{"h":"76d40b4075bf7e0445c38b4d78baf7ca","d":"2027-01-01","p":"2026-12-31"},"help-transfer.html":{"h":"02f582b0d25bd3e6d4a7f2e62c4dd571","d":"2027-01-01","p":"2026-12-31"},"help-update.html":{"h":"e52d24bde0173d11c0217cf035f00139","d":"2027-01-01","p":"2026-12-31"},"help-zukan.html":{"h":"870dc8b1e8858549818a3a4f7ad7e444","d":"2027-01-01","p":"2026-12-31"},"help-rate.html":{"h":"99c4a2bfd80d59c74230209d6ffa0399","d":"2027-01-01","p":"2027-01-01"}}
+{
+  "ogiri.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "3af90a6a5861130d6da889812d94e234"
+  },
+  "odai.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "c87619f94c0da3e77e066a420f372a50"
+  },
+  "boke.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "5f110cf97bcf6f787b60bfaff92ae1b4"
+  },
+  "tsukkomi.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "a87149cc9a53405e9f83074258dac91d"
+  },
+  "index.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "812d9cc00f75e537447449650a0cfae4"
+  },
+  "characters.html": {
+    "first": "2026-12-31",
+    "last": "2026-12-31",
+    "hash": "1de1531a8b46c6c19b25dbc5f4facf11"
+  },
+  "game.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "67e8259a3fc42d65aa5556038f58d530"
+  },
+  "banzuke.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "e1514f9077dbbaef117c225884bf2fc1"
+  },
+  "hall.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "c27d364f347927fed33106eb4d498e7f"
+  },
+  "news.html": {
+    "first": "2026-12-31",
+    "last": "2026-12-31",
+    "hash": "e4a1e477d6e7c3c619162275af7eb369"
+  },
+  "privacy.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "33529a38249413818f31b0ad833e8d9e"
+  },
+  "support.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "8518631a6112ba5a6338e940b5a4ac6d"
+  },
+  "terms.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "edc9a238222135f08643d557b05c2d14"
+  },
+  "tokushoho.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "846710cbad6f5b6ce6ed596d003df0e0"
+  },
+  "news-2026-11-02-appstore.html": {
+    "first": "2026-12-31",
+    "last": "2026-12-31",
+    "hash": "4530a85effd91d1ac46e50ed65bfc3fe"
+  },
+  "news-2026-11-02-collab.html": {
+    "first": "2026-12-31",
+    "last": "2026-12-31",
+    "hash": "627a4af0b2bc9d61908dcc4d44c0a229"
+  },
+  "news-2026-11-02-open.html": {
+    "first": "2026-12-31",
+    "last": "2026-12-31",
+    "hash": "3580693c7fc24bcfeb3f05870d228258"
+  },
+  "help-about.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "c455f6ae5e10e1ff14a9a8fb53cda709"
+  },
+  "help-ad-fail.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "2b0ddde859454a7de301fbb03bf30eff"
+  },
+  "help-ad-what.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "4d3d42d1aa2bf5633d11aac5b64c23ad"
+  },
+  "help-ai-count.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "ec9272d6f36cc22e87b3fe01a33699cb"
+  },
+  "help-apple.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "ae75632328d09bde2e214929c9fc5720"
+  },
+  "help-area-wait.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "528b012ac3301c2bf32d9efdee5e7367"
+  },
+  "help-battle-modes.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "df59353eecbe35b08b9d1350517b6fd5"
+  },
+  "help-bug.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "df2c887dd6b9c592f982f1028ab3b3d1"
+  },
+  "help-buy-kids.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "849c119f8df20f3ca3b7a60c95de62dd"
+  },
+  "help-c-account.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "b613e17eb83ae3a32253b052e5c4dd89"
+  },
+  "help-c-ads.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "176ea1137ebe4fbfee36f8e31c3e834a"
+  },
+  "help-c-battle.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "d9f1574fd00416aec70b325d7a07d143"
+  },
+  "help-c-buy.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "e41dc8784e9ba7bd406b367838240e77"
+  },
+  "help-c-coin.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "294a5a67de221cad3db66b3b6df14dc5"
+  },
+  "help-c-event.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "725e730fb20cf2b6c1e371476f8f51dc"
+  },
+  "help-c-gacha.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "f7a060467877a0e08af744de6eab9976"
+  },
+  "help-c-play.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "4e0cce53bc764f7e5a0caaa0195fd2c1"
+  },
+  "help-c-road.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "5f273d3e6e912ba6b6102045459e0fed"
+  },
+  "help-c-start.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "9f7661f8e96a2519cd1435840e79b786"
+  },
+  "help-c-tech.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "c0c64e6267aedb71b7189b72bd54e53c"
+  },
+  "help-chars.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "c44aa60c2fa522f42780a56bc52f888a"
+  },
+  "help-cmcut.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "fc2740d23a0ab125d5942b664f62f75e"
+  },
+  "help-coin-get.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "fb5b3f2c6170f4430d7741bbde34b2f6"
+  },
+  "help-coin-lost.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "456e26be249ea41c8f233c61bf6368af"
+  },
+  "help-coin-price.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "c3d017e81f6e716bdf66f11ac0796cbb"
+  },
+  "help-coin-use.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "0c9ca308466037b3a46051d4444ad195"
+  },
+  "help-collab.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "d7e138ddaedc114b4540ee256e39cb9d"
+  },
+  "help-comic.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "99a2991a6754124a9290f20c5dfd18dd"
+  },
+  "help-contact.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "1e752f7bba56ac6047407a5e9e208610"
+  },
+  "help-crash.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "d184ba6c13115c5449d24b270f4db09a"
+  },
+  "help-dan.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "72131ea1f9a5298e61e1d625223c4e33"
+  },
+  "help-delete.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "b0b57f4df87595a3ee460bbc80c1663a"
+  },
+  "help-disconnect.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "836d544ea93b656312cd50c3996fb200"
+  },
+  "help-ev-reward.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "79483dc56394763421836a60061bea38"
+  },
+  "help-event-day.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "ea128c064a3c3287299d31e84a40d011"
+  },
+  "help-friend.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "d94214d13f21d66ac20f7dc6d0377222"
+  },
+  "help-gacha-how.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "a68705cbca96edfc0c6541a742d42a11"
+  },
+  "help-gacha-odds.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "c98d8b190243a80e65f75932d8dd2acc"
+  },
+  "help-gacha-who.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "e1d42537c1f843c78694a6af597bcc60"
+  },
+  "help-gift-later.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "6318371b80daf45f44724f9b87d9cc36"
+  },
+  "help-gp.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "fd607582cbe8114ffc99bac8f3a22fcb"
+  },
+  "help-hall.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "41d5898a7aba0af3cb9557ed72bdef42"
+  },
+  "help-items.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "799ad29bbdd474ca805718e9d620c002"
+  },
+  "help-kids.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "90991e0cfbd0a50a6f2ccc62c7101363"
+  },
+  "help-life.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "8410519f9ed82f01e3b69337f6dd12fa"
+  },
+  "help-login-bonus.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "108a7fd5c8290827860ec96b0226d045"
+  },
+  "help-lost.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "51c7db43b3a1c4881fdd0c81a3b20717"
+  },
+  "help-match.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "5442e0a61e0cb887b50aa58466f87caf"
+  },
+  "help-mic.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "513e59660193e953c456a7ec0833e67e"
+  },
+  "help-mission.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "672069e4a5c794b52b46023056d868cd"
+  },
+  "help-mute.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "a42bdf2ca74a9f777a815e956c5f7d42"
+  },
+  "help-myid.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "8d884ecc04621922bbef1a2ab3c3fed6"
+  },
+  "help-name.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "5c8f3fcf0589594e11ea1eabbf4a7581"
+  },
+  "help-not-got.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "36c2a81644e39a515772c25d58521eca"
+  },
+  "help-notice.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "7c728232a7392d6b4ec188a058e05420"
+  },
+  "help-odai.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "f908fb58712b015fa2ecbb67324128e9"
+  },
+  "help-oni.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "015b70b5e334326f30689f8c52dd9e57"
+  },
+  "help-privacy-q.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "a897c8f39ba8f8fda6d80424dffd9747"
+  },
+  "help-pt-battle.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "7cdc555caa3a11e14a2c37988ddeecf4"
+  },
+  "help-rank.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "fbcbf20210ea7da3e191f5be50ffd3c7"
+  },
+  "help-referral.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "899e5ebc801f52e903b5aa0768f6f153"
+  },
+  "help-refund.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "b7e356694fbae202988060fe383d0bae"
+  },
+  "help-report.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "17a1409564b2f9d3fba2e1cb29d5173d"
+  },
+  "help-reset.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "9d682dbde14d0ae5f7f5bc5c3667a9da"
+  },
+  "help-restore.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "38f4a84b361be12c6ec4b50ce958a1e8"
+  },
+  "help-road.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "3ebabc72db3d373b670d57be574801eb"
+  },
+  "help-rules.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "a3e5e7754bc7778df4bebad25a9b91f7"
+  },
+  "help-score.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "b97e911882c18368847ae9d06a0ad20b"
+  },
+  "help-screen.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "9e0482c7364d6ffe214ea12bcc32a7fd"
+  },
+  "help-slow.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "0aed4cf8ab615cb018e4101d06144b1a"
+  },
+  "help-sound.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "a6bb580b26dc745e305519eb83aac199"
+  },
+  "help-transfer.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "0329ba067aa63096823cf2c6059979db"
+  },
+  "help-update.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "c11c6e2243679ea3b191a04520b8c8cd"
+  },
+  "help-zukan.html": {
+    "first": "2026-12-31",
+    "last": "2027-01-01",
+    "hash": "041543ccc76ee316a2ffc7d04c801e03"
+  },
+  "help-rate.html": {
+    "first": "2027-01-01",
+    "last": "2027-01-01",
+    "hash": "34c4435a1fe7b5a988412922589b16eb"
+  }
+}
